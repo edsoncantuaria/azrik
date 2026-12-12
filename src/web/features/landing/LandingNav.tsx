@@ -12,7 +12,7 @@ export function LandingNav() {
       <header className="landing-nav">
         <div className="wrap landing-nav__inner">
           <Link to="/" className="no-underline" aria-label="Azrik, início">
-            <Brand size={36} />
+            <Brand size={36} tone="light" />
           </Link>
 
           <nav className="landing-nav__links" aria-label="Navegação principal">
@@ -27,7 +27,7 @@ export function LandingNav() {
               Entrar
               <IconArrowRight size={16} />
             </Link>
-            <Link to="/criar-conta" className="btn btn--primary btn--sm">
+            <Link to="/criar-conta" className="btn btn--butter btn--sm">
               Criar conta
               <IconPlus size={16} />
             </Link>
