@@ -35,7 +35,7 @@ export function LandingHero() {
               cliente lê o QR, pede pelo celular e acompanha o status. A cozinha vê na hora.
             </p>
             <div className="landing-hero__ctas">
-              <Link to="/criar-conta" className="btn btn--primary btn--lg">
+              <Link to="/criar-conta" className="btn btn--butter btn--lg">
                 <IconPlus size={18} />
                 Criar minha conta
               </Link>

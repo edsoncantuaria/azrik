@@ -3,9 +3,9 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(241, 248, 247, 0.94);
+  background: rgba(62, 14, 23, 0.97);
   backdrop-filter: blur(8px);
-  border-bottom: 1.5px solid rgba(11, 97, 102, 0.14);
+  border-bottom: 1px solid rgba(255, 246, 236, 0.16);
 }
 
 .landing-nav__inner {
@@ -26,12 +26,12 @@
 
 .landing-nav__links a {
   text-decoration: none;
-  color: var(--ink);
+  color: #fff6ec;
   padding: 6px 4px;
 }
 
 .landing-nav__links a:hover {
-  color: var(--teal);
+  color: var(--butter);
 }
 
 .landing-nav__actions {
@@ -83,17 +83,8 @@
   position: relative;
   padding: 44px 0 56px;
   overflow: hidden;
-  background:
-    linear-gradient(
-      105deg,
-      rgba(241, 248, 247, 0.96) 0%,
-      rgba(241, 248, 247, 0.86) 54%,
-      rgba(241, 248, 247, 0.56) 100%
-    ),
-    var(--pattern-arco);
-  background-size:
-    auto,
-    48px 48px;
+  background: #4d111c;
+  color: #fff6ec;
 }
 
 .landing-hero__grid {
@@ -116,12 +107,12 @@
 .landing-hero__title {
   margin: 16px 0 18px;
   font-size: var(--text-hero);
-  color: var(--ink);
+  color: #fff6ec;
 }
 
 .landing-hero__lead {
   font-size: 1.08rem;
-  color: var(--ink-muted);
+  color: #e8cfc9;
   max-width: 48ch;
   margin-bottom: 26px;
 }
@@ -139,10 +130,10 @@
   gap: 8px;
   padding: 8px 14px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 246, 236, 0.1);
   font-size: var(--text-sm);
   font-weight: 700;
-  color: var(--ink-muted);
+  color: #f3e2d8;
 }
 
 /* Palco do balcão (destaque 1 com contorno escuro) */

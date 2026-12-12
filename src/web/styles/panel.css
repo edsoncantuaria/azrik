@@ -44,7 +44,7 @@
   min-width: 52px;
   min-height: 48px;
   padding: 6px 8px;
-  border-radius: 14px;
+  border-radius: 8px;
   text-decoration: none;
   color: #eef8f7;
   font-size: 0.72rem;
@@ -60,7 +60,7 @@
 .rail__link.is-active {
   background: var(--butter);
   color: var(--ink);
-  box-shadow: 0 3px 0 var(--butter-deep);
+  box-shadow: none;
 }
 
 .panel-main {
@@ -190,7 +190,7 @@
 
 .orders-col__head--novo {
   background: var(--tangerine);
-  color: var(--ink);
+  color: #fff6ec;
   border-top: 7px solid var(--butter);
 }
 

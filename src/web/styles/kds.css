@@ -20,8 +20,8 @@
 
 .kds-rail .rail__link.is-active {
   background: var(--tangerine);
-  color: var(--ink);
-  box-shadow: 0 3px 0 var(--tangerine-deep);
+  color: #fff6ec;
+  box-shadow: none;
 }
 
 .kds-main {
@@ -103,7 +103,7 @@
   justify-content: space-between;
   padding: 12px 16px;
   margin-bottom: 14px;
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--night-surface);
   border: 1px solid var(--night-border);
   font-family: var(--font-display);

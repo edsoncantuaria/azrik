@@ -11,9 +11,9 @@ export function BrandMark({
   tone?: "dark" | "light";
   size?: number;
 }) {
-  const fill = tone === "dark" ? "#0B6166" : "#0D2D33";
-  const stroke = tone === "dark" ? "#06383B" : "#46E0D0";
-  const dash = tone === "dark" ? "#2D8B90" : "#1E5962";
+  const fill = tone === "dark" ? "#7A1F2B" : "#5C1622";
+  const stroke = tone === "dark" ? "#4D111C" : "#E8B93C";
+  const dash = tone === "dark" ? "#A34A58" : "#8A3A47";
   return (
     <svg
       width={size}
@@ -37,18 +37,18 @@ export function BrandMark({
       />
       <path
         d="M32.5 16.5C30.4 14.3 27.4 13 24 13C17.4 13 12.5 17.8 12.5 24C12.5 30.2 17.4 35 24 35C27.5 35 30.6 33.5 32.7 31.2"
-        stroke="#F1F8F7"
+        stroke="#FFF6EC"
         strokeWidth="5.2"
         strokeLinecap="round"
       />
-      <circle cx="29.5" cy="24" r="4.5" fill="#FF7A1A" stroke="#06383B" strokeWidth="2" />
-      <circle cx="28.3" cy="22.8" r="1.2" fill="#FFD659" />
+      <circle cx="29.5" cy="24" r="4.5" fill="#E8B93C" stroke="#4D111C" strokeWidth="2" />
+      <circle cx="28.3" cy="22.8" r="1.2" fill="#FFF6EC" />
     </svg>
   );
 }
 
 export function Brand({ tone = "dark", size = 40, showWordmark = true }: BrandProps) {
-  const color = tone === "dark" ? "var(--ink)" : "#F2FAF9";
+  const color = tone === "dark" ? "var(--ink)" : "#FFF6EC";
   return (
     <span className="inline-flex items-center gap-2.5 no-underline" style={{ color }}>
       <BrandMark tone={tone} size={size} />
