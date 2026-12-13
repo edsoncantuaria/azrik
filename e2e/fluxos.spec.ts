@@ -36,7 +36,7 @@ test("cadastro, onboarding, item com opção e foto, esconder item e cliente nã
   const exemplo = page.getByLabel("Carregar cardápio de exemplo");
   if (await exemplo.isChecked()) await exemplo.uncheck();
   await page.getByLabel("Nome da primeira categoria").fill("Lanches");
-  await page.getByRole("button", { name: "Abrir meu painel" }).click();
+  await page.getByRole("button", { name: "Abrir painel" }).click();
   await page.waitForURL(/\/painel$/);
 
   // criar item

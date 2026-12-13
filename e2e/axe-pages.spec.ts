@@ -20,7 +20,7 @@ test.describe("acessibilidade e layout das telas públicas", () => {
         { url: "/", heading: /azrik/i },
         { url: "/entrar", heading: /Entrar/i },
         { url: "/criar-conta", heading: /Criar conta/i },
-        { url: "/esqueci-senha", heading: /Esqueci a senha|Recuperar/i },
+        { url: "/esqueci-senha", heading: /Recuperar senha/i },
         { url: "/redefinir-senha?token=token-de-teste", heading: /Nova senha|Redefinir senha/i },
         { url: "/403", heading: /Sem permissão/i },
         { url: "/404", heading: /não encontrada/i },

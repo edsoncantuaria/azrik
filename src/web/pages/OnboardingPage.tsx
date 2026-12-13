@@ -179,7 +179,7 @@ export function OnboardingPage() {
         </div>
 
         <Button type="submit" fullWidth loading={loading}>
-          {loading ? "Salvando…" : "Abrir meu painel"}
+          {loading ? "Salvando…" : "Abrir painel"}
         </Button>
       </form>
     </AuthShell>

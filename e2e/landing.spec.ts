@@ -16,7 +16,7 @@ test("landing: SEO, links e assinatura respeitam reduced-motion", async ({ page,
   await expect(signature).toHaveAttribute("data-animated", "true");
 
   // CTAs principais resolvem
-  const cta = page.getByRole("link", { name: "Criar minha conta" }).first();
+  const cta = page.getByRole("link", { name: "Criar conta" }).first();
   await expect(cta).toHaveAttribute("href", "/criar-conta");
   const edson = page.getByRole("link", { name: /Falar com o Edson|Pedir orçamento/ }).first();
   await expect(edson).toHaveAttribute("href", "https://edsondev.com.br");

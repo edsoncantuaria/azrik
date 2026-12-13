@@ -37,7 +37,7 @@ export function LandingHero() {
             <div className="landing-hero__ctas">
               <Link to="/criar-conta" className="btn btn--butter btn--lg">
                 <IconPlus size={18} />
-                Criar minha conta
+                Criar conta
               </Link>
               <a href="#demo" className="btn btn--teal btn--lg">
                 Ver o fluxo
