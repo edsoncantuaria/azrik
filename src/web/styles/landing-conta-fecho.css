@@ -386,8 +386,8 @@
   }
 }
 
-/* Mobile 390 / 360: trilho vertical, comanda inteira na primeira tela */
-@media (max-width: 720px) {
+/* Tablet 768 e Mobile 390/360: trilho vertical, comanda inteira sem sobreposicao */
+@media (max-width: 860px) {
   .az-poster__interno {
     padding: var(--sp-3) var(--sp-2) var(--sp-5);
   }
@@ -438,21 +438,21 @@
     border-left: 6px solid var(--teal-azulejo);
   }
   .az-baia {
-    min-height: 160px;
+    min-height: 192px;
     padding: var(--sp-1) var(--sp-2);
   }
   .az-fantasma {
     display: none;
   }
   .az-comanda {
-    top: 56px;
+    top: 52px;
     left: var(--sp-2);
     width: calc(100% - var(--sp-2));
-    transform: translate3d(0, calc(var(--passo, 0) * (160px + 16px)), 0);
+    transform: translate3d(0, calc(var(--passo, 0) * (192px + 16px)), 0);
   }
   .az-comanda__swing {
-    min-height: 96px;
-    padding: var(--sp-2);
+    min-height: 112px;
+    padding: 12px var(--sp-2) 12px;
     gap: 6px;
   }
   .az-comanda__titulo strong {

@@ -194,9 +194,9 @@ export function KdsPage() {
               const list = active.filter((o) => o.status === col.status);
               const dotColor =
                 col.status === "novo"
-                  ? "var(--tangerine)"
+                  ? "var(--night-late)"
                   : col.status === "preparando"
-                    ? "var(--butter)"
+                    ? "var(--amarelo)"
                     : "var(--night-ok)";
               return (
                 <section key={col.status} aria-labelledby={`kds-col-${col.status}`}>

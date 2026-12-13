@@ -64,7 +64,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--sp-2);
   margin-top: var(--sp-2);
-  min-height: 264px;
+  min-height: 288px;
 }
 .az-baia {
   border: 2px dashed rgba(255, 246, 227, 0.28);
