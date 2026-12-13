@@ -1,69 +1,79 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Brand } from "../../components/Brand";
-import { IconArrowRight, IconClose, IconMenu, IconPlus } from "../../ui/Icons";
+import { BrandMark } from "../../components/Brand";
+import { IconClose, IconMenu } from "../../ui/Icons";
+
+const NAV_LINKS = [
+  { href: "#tempos", label: "Cardápio QR" },
+  { href: "#passagem", label: "Cozinha" },
+  { href: "#mesas", label: "Mesas" },
+  { href: "#conta", label: "Conta" },
+  { href: "#planos", label: "Planos" },
+  { href: "#faq", label: "Dúvidas" },
+] as const;
 
 export function LandingNav() {
   const [menuOpen, setMenuOpen] = useState(false);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMenuOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [menuOpen]);
+
   return (
-    <>
-      <div className="awning-top-bar" aria-hidden="true" />
-      <header className="landing-nav">
-        <div className="wrap landing-nav__inner">
-          <Link to="/" className="no-underline" aria-label="Azrik, início">
-            <Brand size={36} tone="light" />
+    <header className="az-topo">
+      <div className="az-topo__inner">
+        <a className="az-marca" href="#inicio" aria-label="Azrik — início">
+          <span className="az-marca__azulejo" aria-hidden="true">
+            <BrandMark size={38} tone="light" />
+          </span>
+          <span className="az-marca__nome">Azrik</span>
+        </a>
+
+        <nav className="az-topo__nav" aria-label="Tempos do serviço">
+          {NAV_LINKS.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="az-topo__acoes">
+          <Link to="/entrar" className="az-topo__entrar">
+            Entrar
           </Link>
-
-          <nav className="landing-nav__links" aria-label="Navegação principal">
-            <a href="#como-funciona">Como funciona</a>
-            <a href="#recursos">Recursos</a>
-            <a href="#planos">Planos</a>
-            <a href="#faq">Dúvidas</a>
-          </nav>
-
-          <div className="landing-nav__actions">
-            <Link to="/entrar" className="btn btn--teal btn--sm landing-nav__desktop-login">
-              Entrar
-              <IconArrowRight size={16} />
-            </Link>
-            <Link to="/criar-conta" className="btn btn--butter btn--sm">
-              Criar conta
-              <IconPlus size={16} />
-            </Link>
-            <button
-              type="button"
-              className="btn btn--icon landing-nav__burger"
-              aria-expanded={menuOpen}
-              aria-controls="toldo-menu"
-              aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
-              onClick={() => setMenuOpen((prev) => !prev)}
-            >
-              {menuOpen ? <IconClose size={20} /> : <IconMenu size={20} />}
-            </button>
-          </div>
+          <button
+            type="button"
+            className="az-topo__burger"
+            aria-expanded={menuOpen}
+            aria-controls="az-drawer"
+            aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
+            onClick={() => setMenuOpen((prev) => !prev)}
+          >
+            {menuOpen ? <IconClose size={20} /> : <IconMenu size={20} />}
+          </button>
         </div>
+      </div>
 
-        {menuOpen && (
-          <nav id="toldo-menu" className="landing-drawer" aria-label="Menu mobile">
-            <a href="#como-funciona" onClick={() => setMenuOpen(false)}>
-              Como funciona
+      {menuOpen && (
+        <nav id="az-drawer" className="az-drawer" aria-label="Menu de navegação">
+          {NAV_LINKS.map((item) => (
+            <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+              {item.label}
             </a>
-            <a href="#recursos" onClick={() => setMenuOpen(false)}>
-              Recursos
-            </a>
-            <a href="#planos" onClick={() => setMenuOpen(false)}>
-              Planos
-            </a>
-            <a href="#faq" onClick={() => setMenuOpen(false)}>
-              Perguntas frequentes
-            </a>
-            <Link to="/entrar" onClick={() => setMenuOpen(false)}>
-              Entrar no painel
-            </Link>
-          </nav>
-        )}
-      </header>
-    </>
+          ))}
+          <Link to="/entrar" onClick={() => setMenuOpen(false)}>
+            Entrar no painel
+          </Link>
+          <Link to="/criar-conta" className="az-drawer__cta" onClick={() => setMenuOpen(false)}>
+            Abrir painel de pedidos →
+          </Link>
+        </nav>
+      )}
+    </header>
   );
 }

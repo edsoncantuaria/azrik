@@ -1,20 +1,20 @@
-import { LandingDemo } from "../features/landing/LandingDemo";
 import { LandingHero } from "../features/landing/LandingHero";
 import { LandingNav } from "../features/landing/LandingNav";
 import { LandingPlansFaq } from "../features/landing/LandingPlansFaq";
-import { LandingSections } from "../features/landing/LandingSections";
+import { LandingSalaoConta } from "../features/landing/LandingSalaoConta";
+import { LandingTempos } from "../features/landing/LandingTempos";
 import { useReveal } from "../lib/motion";
 
 export function LandingPage() {
   useReveal("[data-reveal]");
 
   return (
-    <div className="min-h-dvh bg-[var(--bg-tile)]">
+    <div className="az-landing">
       <LandingNav />
       <main id="conteudo">
         <LandingHero />
-        <LandingDemo />
-        <LandingSections />
+        <LandingTempos />
+        <LandingSalaoConta />
         <LandingPlansFaq />
       </main>
     </div>

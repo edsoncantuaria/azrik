@@ -1,0 +1,348 @@
+/* Azrik Landing — Passagem da Cozinha (trilho, estações, comanda e carimbo) */
+
+.az-passagem {
+  margin-top: var(--sp-4);
+  background: var(--vinho-fundo);
+  border: 3px solid var(--teal-azulejo);
+  border-radius: 24px 24px 24px 8px;
+  padding: var(--sp-3);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.35);
+}
+
+.az-passagem__topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+.az-passagem__nome {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: var(--step-1);
+  color: var(--amarelo);
+}
+.az-passagem__demo {
+  font-size: var(--step--1);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--papel);
+  opacity: 0.88;
+}
+
+.az-trilho {
+  height: 12px;
+  margin-top: var(--sp-2);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #10848a, var(--teal-azulejo) 55%, var(--teal-fundo));
+  position: relative;
+  box-shadow: inset 0 2px 0 rgba(255, 246, 227, 0.35);
+}
+.az-presilha {
+  position: absolute;
+  top: -4px;
+  width: 16px;
+  height: 20px;
+  border: 3px solid var(--amarelo);
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+}
+.az-presilha:nth-child(1) {
+  left: 16%;
+}
+.az-presilha:nth-child(2) {
+  left: 49%;
+}
+.az-presilha:nth-child(3) {
+  left: 82%;
+}
+
+.az-baias {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+  margin-top: var(--sp-2);
+  min-height: 264px;
+}
+.az-baia {
+  border: 2px dashed rgba(255, 246, 227, 0.28);
+  border-radius: var(--radius-azulejo);
+  padding: var(--sp-2);
+}
+
+.az-estacao {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-weight: 900;
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 var(--sp-2);
+  min-height: 44px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-pilula);
+  color: var(--papel);
+  cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease-rail);
+}
+.az-estacao:hover {
+  transform: translateY(-1px);
+}
+.az-estacao svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+  stroke: currentColor;
+  flex: none;
+}
+.az-estacao--novo {
+  background: var(--teal-azulejo);
+}
+.az-estacao--prep {
+  background: var(--amarelo);
+  color: var(--tinta);
+}
+.az-estacao--pronto {
+  background: var(--vinho);
+  border-color: var(--papel);
+}
+
+.az-fantasma {
+  margin-top: var(--sp-2);
+  background: rgba(255, 246, 227, 0.1);
+  border-radius: 8px 8px 8px 2px;
+  padding: var(--sp-2);
+  color: var(--papel);
+  opacity: 0.82;
+}
+.az-fantasma span {
+  font-weight: 800;
+  font-size: 0.9375rem;
+}
+.az-fantasma small {
+  display: block;
+  font-weight: 700;
+  font-size: 0.875rem;
+  margin-top: 4px;
+}
+
+/* Comanda pendurada no trilho */
+.az-comanda {
+  position: absolute;
+  top: 64px;
+  left: 0;
+  width: calc((100% - 32px) / 3);
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  cursor: pointer;
+  transform: translate3d(calc(var(--passo, 0) * (100% + 16px)), 0, 0);
+  transition: transform var(--dur-slow) var(--ease-rail);
+  will-change: transform;
+}
+
+.az-comanda__swing {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  min-height: 176px;
+  background: var(--papel);
+  color: var(--tinta);
+  border-radius: var(--radius-comanda);
+  padding: var(--sp-3) var(--sp-2) var(--sp-3);
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.42);
+  transform-origin: 50% 12px;
+  transform: rotate(-0.6deg);
+  transition: transform var(--dur-base) var(--ease-rail);
+}
+.az-comanda__swing::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -9px;
+  height: 10px;
+  background:
+    linear-gradient(-45deg, transparent 7px, var(--papel) 0) 0 0 / 14px 14px repeat-x,
+    linear-gradient(45deg, transparent 7px, var(--papel) 0) 7px 0 / 14px 14px repeat-x;
+}
+.signature-on .az-comanda__swing {
+  animation: az-comanda-swing 560ms var(--ease-rail);
+}
+.az-comanda:hover .az-comanda__swing {
+  transform: rotate(1.1deg) translateY(-2px);
+}
+
+@keyframes az-comanda-swing {
+  0% {
+    transform: rotate(-0.6deg);
+  }
+  28% {
+    transform: rotate(2.6deg);
+  }
+  58% {
+    transform: rotate(-1.5deg);
+  }
+  82% {
+    transform: rotate(0.5deg);
+  }
+  100% {
+    transform: rotate(-0.6deg);
+  }
+}
+
+.az-comanda__furo {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--vinho-fundo);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.az-comanda__cab {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-top: var(--sp-1);
+}
+.az-comanda__titulo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--sp-1);
+}
+.az-comanda__titulo strong {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 500;
+}
+.az-comanda__titulo small {
+  font-weight: 800;
+  font-size: var(--step--1);
+  color: var(--tinta-suave);
+}
+
+.az-carimbo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 900;
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  border: 2.5px solid currentColor;
+  border-radius: var(--radius-pilula);
+  transform: rotate(2deg);
+  white-space: nowrap;
+}
+.signature-on .az-carimbo {
+  animation: az-carimbo-stamp 360ms var(--ease-rail);
+}
+@keyframes az-carimbo-stamp {
+  0% {
+    opacity: 0.55;
+    transform: scale(1.22) rotate(-7deg);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(0.95) rotate(3deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(2deg);
+  }
+}
+.az-carimbo--sm {
+  font-size: 0.72rem;
+  padding: 4px 10px;
+}
+.az-carimbo[data-estado="0"] {
+  color: var(--teal-azulejo);
+}
+.az-carimbo[data-estado="1"] {
+  color: var(--amarelo-tinta);
+}
+.az-carimbo[data-estado="2"] {
+  color: var(--vinho);
+}
+.az-carimbo[data-estado="3"] {
+  color: var(--teal-fundo);
+  background: var(--amarelo);
+}
+
+.az-comanda__itens {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  border-top: 2px dashed rgba(51, 16, 27, 0.28);
+  padding-top: var(--sp-1);
+}
+.az-comanda__itens small {
+  font-weight: 800;
+  color: var(--vinho);
+  background: rgba(125, 21, 43, 0.11);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.az-comanda__pe {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-1);
+  margin-top: auto;
+  padding-top: var(--sp-1);
+  font-size: var(--step--1);
+  font-weight: 800;
+  color: var(--tinta-suave);
+}
+.az-comanda__acao {
+  color: var(--teal-azulejo);
+}
+
+.az-passagem__pe {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  margin-top: var(--sp-3);
+}
+.az-passagem__estado {
+  font-weight: 700;
+  font-size: var(--step-0);
+  max-width: 52ch;
+}
+.az-avancar {
+  margin-left: auto;
+  min-height: 48px;
+  padding: 0 var(--sp-3);
+  border: none;
+  background: var(--teal-azulejo);
+  color: var(--papel);
+  font-weight: 900;
+  font-size: var(--step-0);
+  border-radius: 999px 999px 16px 999px;
+  box-shadow: 0 4px 0 var(--teal-fundo);
+  cursor: pointer;
+  transition:
+    transform var(--dur-fast) var(--ease-rail),
+    box-shadow var(--dur-fast) var(--ease-rail);
+}
+.az-avancar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--teal-fundo);
+}
+.az-avancar:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--teal-fundo);
+}
