@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { formatBRL, formatDailyNumber, formatTimeAgo } from "../../lib/format";
 import { Button } from "../../ui/Button";
-import { IconArrowRight, IconCheck, IconClock } from "../../ui/Icons";
+import { IconAlert, IconArrowRight, IconCheck, IconClock } from "../../ui/Icons";
 import { PriceTag } from "../../ui/PriceTag";
 import type { Order, OrderStatus } from "./order-types";
 
@@ -40,22 +40,42 @@ export function OrderCard({ order, isNew, busy, onMove, onCancel, onPay }: Order
           ? { status: "entregue", label: "Entregar", variant: "teal" }
           : null;
 
+  const isLate = waitMin >= 20 && (order.status === "novo" || order.status === "preparando");
+  const statusStamp = isLate
+    ? { cls: "comanda-selo--atrasado", icon: "⚠", label: "Atrasado" }
+    : order.status === "preparando"
+      ? { cls: "comanda-selo--preparando", icon: "▲", label: "Preparando" }
+      : order.status === "pronto"
+        ? { cls: "comanda-selo--pronto", icon: "✓", label: "Pronto" }
+        : { cls: "comanda-selo--novo", icon: "●", label: "Novo" };
+
   return (
     <article
-      className={`plate p-4 grid gap-3 ${isNew ? "order-enter" : ""} ${
+      className={`plate comanda-card p-4 grid gap-3 ${isNew ? "order-enter" : ""} ${
         order.status === "novo" || order.status === "preparando" ? "order-card--ativo" : ""
       }`}
       data-order-enter={isNew ? "true" : undefined}
     >
+      <span className="comanda-card__hole" aria-hidden="true" />
       <div className="flex items-start justify-between gap-2">
         <div>
-          <p
-            className={`font-display text-2xl font-black text-[var(--ink)] tabular-nums ${
-              isNew ? "is-popping" : ""
-            }`}
-          >
-            {formatDailyNumber(order.dailyNumber)}
-          </p>
+          <div className="flex flex-wrap items-center gap-2">
+            <p
+              className={`font-display text-2xl font-black text-[var(--ink)] tabular-nums ${
+                isNew ? "is-popping" : ""
+              }`}
+            >
+              {formatDailyNumber(order.dailyNumber)}
+            </p>
+            <span className={`comanda-selo ${statusStamp.cls}`}>
+              {isLate ? (
+                <IconAlert size={12} />
+              ) : (
+                <span aria-hidden="true">{statusStamp.icon}</span>
+              )}
+              <span>{statusStamp.label}</span>
+            </span>
+          </div>
           <div className="flex flex-wrap gap-1.5 mt-1">
             {order.tableName && (
               <span className="pill-kicker pill-kicker--soft text-xs py-1 px-2.5">

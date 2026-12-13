@@ -1,0 +1,319 @@
+/* Azrik App — Comandas com picote, KDS, Menus/Popovers, Auth e Erro */
+
+/* ---------- Comanda de papel (Orders + KDS) ---------- */
+.comanda-card {
+  position: relative;
+  background: var(--papel);
+  color: var(--tinta);
+  border: 1.5px solid #dec9a6;
+  border-radius: 10px 10px 4px 4px;
+  box-shadow: 0 6px 16px rgba(51, 16, 27, 0.1);
+  padding-top: 22px;
+  margin-bottom: 10px;
+}
+
+.comanda-card::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -9px;
+  height: 9px;
+  pointer-events: none;
+  background:
+    linear-gradient(-45deg, transparent 6px, var(--papel) 0) 0 0 / 12px 12px repeat-x,
+    linear-gradient(45deg, transparent 6px, var(--papel) 0) 6px 0 / 12px 12px repeat-x;
+}
+
+.comanda-card__hole {
+  position: absolute;
+  top: 7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg-tile);
+  border: 1.5px solid #cbb188;
+}
+
+.order-card--ativo {
+  border-left: 4px solid var(--vinho);
+}
+
+.comanda-selo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px 999px 999px 8px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 2px solid currentColor;
+}
+
+.comanda-selo--novo {
+  color: var(--vinho);
+  background: rgba(125, 21, 43, 0.08);
+}
+
+.comanda-selo--preparando {
+  color: var(--teal-azulejo);
+  background: rgba(11, 97, 102, 0.1);
+}
+
+.comanda-selo--pronto {
+  color: var(--tinta);
+  background: var(--amarelo);
+  border-color: var(--amarelo-tinta);
+}
+
+.comanda-selo--atrasado {
+  color: var(--papel);
+  background: var(--vinho);
+  border-color: var(--vinho-fundo);
+}
+
+.wait-pill {
+  background: #f1e6d2;
+  color: var(--tinta-suave);
+}
+
+.wait-pill.wait-warn {
+  background: var(--amarelo);
+  color: var(--tinta);
+}
+
+.wait-pill.wait-late {
+  background: var(--vinho);
+  color: var(--papel);
+}
+
+/* ---------- Menus inline/popover, modais e toasts ---------- */
+.menu-wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.menu-pop {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  z-index: 60;
+  background: #ffffff;
+  border: 1.5px solid var(--papel-borda);
+  border-radius: 10px 10px 10px 4px;
+  box-shadow: 0 10px 26px rgba(51, 16, 27, 0.16);
+  padding: 4px;
+  min-width: 200px;
+  display: grid;
+}
+
+.menu-pop--inline {
+  position: static;
+  box-shadow: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  gap: 4px;
+}
+
+.menu-pop--down {
+  bottom: auto;
+  top: calc(100% + 4px);
+}
+
+.menu-pop button,
+.menu-pop a {
+  background: none;
+  border: 0;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 700;
+  min-height: 36px;
+  color: var(--tinta);
+  text-decoration: none;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  cursor: pointer;
+}
+
+.menu-pop button:hover,
+.menu-pop a:hover {
+  background: var(--papel);
+}
+
+.menu-pop button.danger {
+  color: var(--vinho);
+}
+
+.toast-action {
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* ---------- Cozinha KDS na identidade passagem ---------- */
+.kds-shell {
+  background-color: var(--night-bg);
+  background-image: var(--azulejo-claro), var(--rejunte-claro);
+  background-size:
+    128px 128px,
+    128px 128px;
+  color: var(--papel);
+}
+
+.kds-main {
+  padding: 20px 24px 48px;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.kds-topbar {
+  background: var(--teal-fundo);
+  border: 2px solid var(--night-border);
+  border-bottom: 3px solid var(--amarelo);
+  border-radius: 16px 16px 16px 4px;
+  color: var(--papel);
+  box-shadow: var(--shadow-plate-night);
+}
+
+.kds-clock {
+  background: var(--vinho);
+  color: var(--amarelo);
+  border: 2px solid var(--amarelo);
+  border-radius: 10px 10px 10px 4px;
+  font-size: 1rem;
+  font-weight: 800;
+  padding: 6px 12px;
+}
+
+.kds-sound-btn {
+  background: rgba(255, 246, 227, 0.12);
+  color: var(--papel);
+  border: 1.5px solid rgba(255, 246, 227, 0.45);
+}
+
+.kds-col-head {
+  background: var(--teal-fundo);
+  color: var(--papel);
+  border: 1.5px solid var(--night-border);
+  border-top: 4px solid var(--amarelo);
+  border-radius: 12px 12px 12px 4px;
+  font-size: 0.9375rem;
+}
+
+.kds-ticket {
+  background: var(--papel);
+  color: var(--tinta);
+  border: 2px solid #dec9a6;
+  border-top: 6px solid var(--teal-azulejo);
+  border-radius: 10px 10px 4px 4px;
+  overflow: visible;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.28);
+}
+
+.kds-ticket .comanda-card__hole {
+  background: var(--night-bg);
+  border-color: var(--night-border);
+}
+
+.kds-ticket--ok {
+  border-top-color: var(--teal-azulejo);
+}
+
+.kds-ticket--warn {
+  border-top-color: var(--amarelo);
+}
+
+.kds-ticket--late {
+  border-top-color: var(--vinho);
+}
+
+.kds-ticket__head,
+.kds-ticket--ok .kds-ticket__head,
+.kds-ticket--warn .kds-ticket__head,
+.kds-ticket--late .kds-ticket__head {
+  background: transparent;
+  color: var(--tinta);
+  border-bottom: 2px dashed rgba(51, 16, 27, 0.22);
+}
+
+.kds-ticket__table {
+  color: var(--tinta);
+  font-size: 1.45rem;
+}
+
+.kds-ticket__meta {
+  color: var(--tinta-suave);
+}
+
+.kds-item-qty {
+  color: var(--vinho);
+}
+
+.kds-urgency-pill--ok {
+  background: var(--teal-azulejo);
+  color: var(--papel);
+}
+
+.kds-urgency-pill--warn {
+  background: var(--amarelo);
+  color: var(--tinta);
+}
+
+.kds-urgency-pill--late {
+  background: var(--vinho);
+  color: var(--papel);
+}
+
+/* ---------- Auth & Páginas de erro (campo vinho + comanda papel) ---------- */
+.auth-page {
+  background-color: var(--vinho);
+  background-image: var(--azulejo-claro), var(--rejunte-claro);
+  background-size:
+    144px 144px,
+    144px 144px;
+  color: var(--papel);
+}
+
+.auth-page .awning-top-bar {
+  display: block;
+  height: 12px;
+  background: repeating-linear-gradient(90deg, var(--teal-fundo) 0 40px, var(--amarelo) 40px 80px);
+}
+
+.auth-card {
+  position: relative;
+  background: var(--papel);
+  color: var(--tinta);
+  border: 2.5px solid var(--amarelo);
+  border-radius: 14px 14px 6px 6px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35);
+}
+
+.auth-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 10px;
+  background:
+    linear-gradient(-45deg, transparent 7px, var(--papel) 0) 0 0 / 14px 14px repeat-x,
+    linear-gradient(45deg, transparent 7px, var(--papel) 0) 7px 0 / 14px 14px repeat-x;
+}

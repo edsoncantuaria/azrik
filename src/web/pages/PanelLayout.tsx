@@ -18,7 +18,7 @@ export function PanelLayout() {
         <Brand tone="light" size={32} />
         <div className="flex items-center gap-2">
           {establishment && (
-            <span className="text-xs font-bold text-[var(--ink-muted)] max-w-[140px] truncate">
+            <span className="text-xs font-bold text-[#FFF6E3] max-w-[140px] truncate">
               {establishment.name}
             </span>
           )}

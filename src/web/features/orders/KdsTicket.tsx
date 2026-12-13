@@ -45,14 +45,15 @@ export function KdsTicket({
 
   return (
     <article
-      className={`kds-ticket kds-ticket--${urgency} ${isNew ? "order-enter" : ""}`}
+      className={`kds-ticket comanda-card kds-ticket--${urgency} ${isNew ? "order-enter" : ""}`}
       data-order-enter={isNew ? "true" : undefined}
     >
+      <span className="comanda-card__hole" aria-hidden="true" />
       <div className="kds-ticket__head">
         <div>
           <h3 className="kds-ticket__table">{order.tableName || order.customerName || "Balcão"}</h3>
           <p
-            className={`text-xs font-extrabold text-[var(--night-muted)] tabular-nums ${isNew ? "is-popping" : ""}`}
+            className={`text-xs font-extrabold kds-ticket__meta tabular-nums ${isNew ? "is-popping" : ""}`}
           >
             {formatDailyNumber(order.dailyNumber)}
             {order.customerName && order.tableName ? ` · ${order.customerName}` : ""}
@@ -69,12 +70,7 @@ export function KdsTicket({
           <span
             className="text-xs font-extrabold"
             style={{
-              color:
-                urgency === "late"
-                  ? "var(--night-late)"
-                  : urgency === "warn"
-                    ? "var(--night-warn)"
-                    : "var(--night-ok)",
+              color: urgency === "late" ? "#7D152B" : urgency === "warn" ? "#7C4F00" : "#0B6166",
             }}
           >
             {urgencyLabel}
@@ -88,14 +84,14 @@ export function KdsTicket({
             <div key={idx} className="kds-item-row">
               <span className="kds-item-qty tabular-nums">{item.quantity}x</span>
               <div className="min-w-0">
-                <p className="font-extrabold text-[var(--night-ink)]">{item.name}</p>
+                <p className="font-extrabold text-[var(--tinta)]">{item.name}</p>
                 {item.options.length > 0 && (
-                  <p className="text-xs text-[var(--night-muted)]">
+                  <p className="text-xs text-[var(--tinta-suave)]">
                     {item.options.map((o) => o.optionName).join(", ")}
                   </p>
                 )}
                 {item.note && (
-                  <p className="text-xs font-extrabold text-[var(--night-warn)] mt-0.5">
+                  <p className="text-xs font-extrabold text-[var(--vinho)] mt-0.5">
                     Obs.: {item.note}
                   </p>
                 )}
@@ -105,7 +101,7 @@ export function KdsTicket({
         </div>
 
         {order.note && (
-          <p className="text-xs font-extrabold px-3 py-2 rounded-xl bg-[#EEF0F3] text-[var(--night-warn)] border border-[var(--night-border)]">
+          <p className="text-xs font-extrabold px-3 py-2 rounded-xl bg-white text-[var(--vinho)] border border-[var(--papel-borda)]">
             Obs.: {order.note}
           </p>
         )}

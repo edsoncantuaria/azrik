@@ -28,14 +28,14 @@ export function ConnectionPill({
 }) {
   const isOpen = status === "open";
   const label = isOpen ? "Ao vivo" : "Reconectando...";
-  const bg = "#EEF0F3";
-  const color = isOpen ? "#146C2E" : "#B42318";
+  const bg = "#FFF6E3";
+  const color = isOpen ? "#0B6166" : "#7D152B";
 
   return (
     <span
       role="status"
       aria-live="polite"
-      style={{ background: bg, color }}
+      style={{ background: bg, color, border: `1.5px solid ${color}` }}
       className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-sm font-extrabold"
     >
       <span
@@ -44,7 +44,7 @@ export function ConnectionPill({
           width: 9,
           height: 9,
           borderRadius: "50%",
-          background: isOpen ? "#146C2E" : "#B42318",
+          background: color,
           display: "inline-block",
         }}
         aria-hidden="true"

@@ -48,7 +48,7 @@ export function RailNav({ dark = false, userName, establishmentName, onLogout }:
           <p className="text-xs font-extrabold text-white truncate max-w-full">{userName}</p>
         )}
         {establishmentName && (
-          <p className="text-[11px] text-[var(--ink-muted)] leading-tight line-clamp-2">
+          <p className="text-[11px] text-[#FFF6E3] opacity-90 leading-tight line-clamp-2">
             {establishmentName}
           </p>
         )}

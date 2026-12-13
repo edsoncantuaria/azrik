@@ -22,7 +22,7 @@ export function AuthShell({
             className="inline-flex items-center no-underline"
             aria-label="Azrik, ir para a página inicial"
           >
-            <Brand size={38} />
+            <Brand size={38} tone="light" />
           </Link>
         </div>
       </header>

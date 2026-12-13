@@ -217,7 +217,7 @@ export function KdsPage() {
                       />
                       <span>{col.title}</span>
                     </h2>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#EEF0F3] text-sm font-extrabold tabular-nums">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[var(--amarelo)] text-[var(--tinta)] text-sm font-extrabold tabular-nums">
                       {list.length}
                     </span>
                   </div>

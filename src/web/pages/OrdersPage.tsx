@@ -234,6 +234,11 @@ export function OrdersPage() {
               </Button>
             )}
           </div>
+          <div className="orders-passagem-rail" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
           <div className="orders-board" aria-live="polite">
             {ORDER_COLUMNS.map((col) => {
               const list = active.filter((o) => o.status === col.status);
