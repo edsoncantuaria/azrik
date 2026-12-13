@@ -3,6 +3,7 @@ import { formatDateBR } from "../features/orders/order-types";
 import { api, ApiError } from "../lib/api";
 import { formatBRL, formatDailyNumber, formatMinutes, statusLabel, todayKey } from "../lib/format";
 import { Button } from "../ui/Button";
+import { useToast } from "../components/Toast";
 import { EmptyState } from "../ui/EmptyState";
 import { Field, Input } from "../ui/Field";
 import { InfoTip } from "../ui/InfoTip";
@@ -42,27 +43,31 @@ interface Summary {
 }
 
 export function ReportsPage() {
+  const { show } = useToast();
   const today = todayKey();
   const [from, setFrom] = useState(today);
   const [to, setTo] = useState(today);
   const [data, setData] = useState<Summary | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [periodOpen, setPeriodOpen] = useState(false);
   const [loading, setLoading] = useState(false);
 
   const load = useCallback(async () => {
     setLoading(true);
-    setError(null);
     try {
       const res = await api<Summary>(
         `/api/reports/summary?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}`,
       );
       setData(res);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Não foi possível carregar o relatório.");
+      show(
+        err instanceof ApiError ? err.message : "Não foi possível carregar o relatório.",
+        "error",
+        { label: "Tentar novamente", run: () => void load() },
+      );
     } finally {
       setLoading(false);
     }
-  }, [from, to]);
+  }, [from, to, show]);
 
   useEffect(() => {
     void load();
@@ -75,7 +80,6 @@ export function ReportsPage() {
     <div>
       <header className="page-head">
         <div>
-          <span className="pill-kicker pill-kicker--butter">Relatórios</span>
           <h1 className="page-head__title">Resumo do período</h1>
           <p className="text-sm text-[var(--ink-muted)]">
             Pedidos, ticket médio, itens mais vendidos e tempo até ficar pronto.
@@ -83,15 +87,14 @@ export function ReportsPage() {
         </div>
       </header>
 
-      <div className="plate p-5 mb-6 flex flex-wrap items-end gap-3">
-        <Field id="from" label="De">
-          <Input id="from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
-        </Field>
-        <Field id="to" label="Até">
-          <Input id="to" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
-        </Field>
-        <Button loading={loading} onClick={() => void load()}>
-          {loading ? "Carregando…" : "Ver relatório"}
+      <div className="flex flex-wrap items-center gap-3 mb-6">
+        <Button variant="ghost" onClick={() => setPeriodOpen((v) => !v)} aria-expanded={periodOpen}>
+          Período:{" "}
+          {from === to
+            ? from === today
+              ? "Hoje"
+              : formatDateBR(from)
+            : `${formatDateBR(from)} – ${formatDateBR(to)}`}
         </Button>
         <a
           className="btn btn--teal"
@@ -100,13 +103,17 @@ export function ReportsPage() {
           Exportar CSV
         </a>
       </div>
-
-      {error && (
-        <div
-          role="alert"
-          className="mb-4 p-4 rounded-2xl bg-[var(--guava-soft)] text-[var(--guava-deep)] font-bold text-sm"
-        >
-          {error}
+      {periodOpen && (
+        <div className="plate p-5 mb-6 flex flex-wrap items-end gap-3">
+          <Field id="from" label="De">
+            <Input id="from" type="date" value={from} onChange={(e) => setFrom(e.target.value)} />
+          </Field>
+          <Field id="to" label="Até">
+            <Input id="to" type="date" value={to} onChange={(e) => setTo(e.target.value)} />
+          </Field>
+          <Button loading={loading} onClick={() => void load()}>
+            {loading ? "Carregando…" : "Ver relatório"}
+          </Button>
         </div>
       )}
 
@@ -115,29 +122,49 @@ export function ReportsPage() {
       ) : (
         data && (
           <div className="grid gap-5">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <Metric label="Pedidos" value={String(data.totalOrders)} tone="butter" />
-              <Metric
-                label="Receita (pedidos)"
-                value={formatBRL(data.revenueCents)}
-                tone="soft"
-                tip="Receita soma o total dos pedidos do período; Recebido soma o que entrou no caixa no período."
+            <p className="text-sm text-[var(--ink-muted)]">
+              Pedidos <strong className="text-[var(--ink)] tabular-nums">{data.totalOrders}</strong>
+              {" · "}Receita (pedidos){" "}
+              <strong className="text-[var(--ink)] tabular-nums">
+                {formatBRL(data.revenueCents)}
+              </strong>{" "}
+              <InfoTip
+                label="Sobre Receita"
+                text="Receita soma o total dos pedidos do período; Recebido soma o que entrou no caixa no período."
               />
-              <Metric
-                label="Recebido no período"
-                value={formatBRL(data.receivedCents ?? 0)}
-                tone="teal"
-              />
-              <Metric label="A receber" value={formatBRL(data.toReceiveCents ?? 0)} tone="butter" />
-              <Metric label="Ticket médio" value={formatBRL(data.avgTicketCents)} tone="soft" />
-              <Metric
-                label="Tempo médio até pronto"
-                value={formatMinutes(data.avgReadyMinutes)}
-                tone="soft"
-              />
-            </div>
+              {" · "}Recebido no período{" "}
+              <strong className="text-[var(--ink)] tabular-nums">
+                {formatBRL(data.receivedCents ?? 0)}
+              </strong>
+              {" · "}Ticket médio{" "}
+              <strong className="text-[var(--ink)] tabular-nums">
+                {formatBRL(data.avgTicketCents)}
+              </strong>
+              {" · "}Tempo médio até pronto{" "}
+              <strong className="text-[var(--ink)] tabular-nums">
+                {formatMinutes(data.avgReadyMinutes)}
+              </strong>
+            </p>
+            <button
+              type="button"
+              className="plate p-5 text-left w-full"
+              style={{ background: "var(--butter-soft)" }}
+              onClick={() =>
+                document.getElementById("parcelas-vencer")?.scrollIntoView({ block: "start" })
+              }
+            >
+              <span className="block text-xs font-extrabold text-[var(--ink-muted)] mb-2">
+                A receber
+              </span>
+              <span className="font-display text-2xl sm:text-3xl font-black text-[var(--ink)] tabular-nums">
+                {formatBRL(data.toReceiveCents ?? 0)}
+              </span>
+              <span className="block text-xs font-bold text-[var(--ink-muted)] mt-2">
+                Ver parcelas a vencer ↓
+              </span>
+            </button>
 
-            <section className="plate p-5">
+            <section className="plate p-5" id="parcelas-vencer">
               <h2 className="font-display text-xl mb-4">Parcelas a vencer</h2>
               {!data.pendingInstallments || data.pendingInstallments.length === 0 ? (
                 <EmptyState
@@ -240,36 +267,6 @@ export function ReportsPage() {
           </div>
         )
       )}
-    </div>
-  );
-}
-
-function Metric({
-  label,
-  value,
-  tone,
-  tip,
-}: {
-  label: string;
-  value: string;
-  tone: "butter" | "teal" | "soft";
-  tip?: string;
-}) {
-  const bg =
-    tone === "butter"
-      ? "var(--butter-soft)"
-      : tone === "teal"
-        ? "var(--surface-tint)"
-        : "var(--surface)";
-  return (
-    <div className="plate p-5" style={{ background: bg }}>
-      <div className="flex items-center gap-1.5 mb-2">
-        <p className="text-xs font-extrabold text-[var(--ink-muted)] m-0">{label}</p>
-        {tip && <InfoTip label={`Sobre ${label}`} text={tip} />}
-      </div>
-      <p className="font-display text-2xl sm:text-3xl font-black text-[var(--ink)] tabular-nums">
-        {value}
-      </p>
     </div>
   );
 }
