@@ -23,7 +23,6 @@ export function OrdersPage() {
   const reduced = useReducedMotion();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [cancelTarget, setCancelTarget] = useState<Order | null>(null);
   const [cancelReason, setCancelReason] = useState("");
   const [paymentTarget, setPaymentTarget] = useState<Order | null>(null);
@@ -46,13 +45,15 @@ export function OrdersPage() {
         data.orders.forEach((o) => seenRef.current.add(o.id));
         initRef.current = true;
       }
-      setError(null);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Não foi possível carregar pedidos.");
+      show(err instanceof ApiError ? err.message : "Não foi possível carregar pedidos.", "error", {
+        label: "Tentar novamente",
+        run: () => void load(),
+      });
     } finally {
       setLoading(false);
     }
-  }, [showDelivered]);
+  }, [showDelivered, show]);
 
   useEffect(() => {
     void load();
@@ -197,15 +198,6 @@ export function OrdersPage() {
           </Button>
         </div>
       </header>
-
-      {error && (
-        <div
-          role="alert"
-          className="mb-4 p-4 rounded-2xl bg-[var(--guava-soft)] text-[var(--guava-deep)] font-bold text-sm"
-        >
-          {error}
-        </div>
-      )}
 
       {loading ? (
         <CardSkeletonList count={3} />
