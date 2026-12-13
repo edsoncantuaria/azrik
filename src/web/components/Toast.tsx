@@ -6,9 +6,11 @@ interface Toast {
   id: number;
   kind: ToastKind;
   message: string;
+  actionLabel?: string;
+  action?: () => void;
 }
 interface ToastCtx {
-  show: (message: string, kind?: ToastKind) => void;
+  show: (message: string, kind?: ToastKind, action?: { label: string; run: () => void }) => void;
 }
 
 const Ctx = createContext<ToastCtx | null>(null);
@@ -17,11 +19,17 @@ let seq = 1;
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<Toast[]>([]);
 
-  const show = useCallback((message: string, kind: ToastKind = "info") => {
-    const id = seq++;
-    setToasts((prev) => [...prev, { id, kind, message }]);
-    window.setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), 3800);
-  }, []);
+  const show = useCallback(
+    (message: string, kind: ToastKind = "info", action?: { label: string; run: () => void }) => {
+      const id = seq++;
+      setToasts((prev) => [
+        ...prev,
+        { id, kind, message, actionLabel: action?.label, action: action?.run },
+      ]);
+      window.setTimeout(() => setToasts((prev) => prev.filter((t) => t.id !== id)), 6000);
+    },
+    [],
+  );
 
   const value = useMemo(() => ({ show }), [show]);
 
@@ -40,6 +48,18 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             <div key={t.id} className={cls} role="status">
               {t.kind === "error" ? <IconAlert size={18} /> : <IconCheck size={18} />}
               <span>{t.message}</span>
+              {t.actionLabel && t.action && (
+                <button
+                  type="button"
+                  className="toast-action"
+                  onClick={() => {
+                    t.action?.();
+                    setToasts((prev) => prev.filter((x) => x.id !== t.id));
+                  }}
+                >
+                  {t.actionLabel}
+                </button>
+              )}
             </div>
           );
         })}

@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { formatBRL, formatDailyNumber, formatTimeAgo } from "../../lib/format";
 import { Button } from "../../ui/Button";
 import { IconArrowRight, IconCheck, IconClock } from "../../ui/Icons";
@@ -14,6 +15,12 @@ interface OrderCardProps {
 }
 
 export function OrderCard({ order, isNew, busy, onMove, onCancel, onPay }: OrderCardProps) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const waitMin = Math.max(
+    0,
+    Math.floor((Date.now() - new Date(order.createdAt).getTime()) / 60000),
+  );
+  const waitTone = waitMin >= 20 ? "wait-late" : waitMin >= 10 ? "wait-warn" : "";
   const pay = order.paymentSummary ?? {
     totalCents: order.totalCents,
     paidCents: 0,
@@ -60,7 +67,9 @@ export function OrderCard({ order, isNew, busy, onMove, onCancel, onPay }: Order
             )}
           </div>
         </div>
-        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--bg-tile)] text-xs font-extrabold text-[var(--ink-muted)] tabular-nums">
+        <span
+          className={`wait-pill inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-extrabold tabular-nums ${waitTone}`}
+        >
           <IconClock size={13} />
           {formatTimeAgo(order.createdAt)}
         </span>
@@ -111,14 +120,46 @@ export function OrderCard({ order, isNew, busy, onMove, onCancel, onPay }: Order
           )}
         </div>
         <div className="flex flex-wrap items-center gap-2">
-          {order.status !== "cancelado" && (
-            <Button variant="ghost" size="sm" disabled={busy} onClick={() => onPay(order)}>
-              Receber
+          <span className="menu-wrap">
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={busy}
+              aria-haspopup="menu"
+              aria-expanded={menuOpen}
+              aria-label={`Ações do pedido ${formatDailyNumber(order.dailyNumber)}`}
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              …
             </Button>
-          )}
-          <Button variant="wavy-danger" size="sm" disabled={busy} onClick={() => onCancel(order)}>
-            Cancelar
-          </Button>
+            {menuOpen && (
+              <span className="menu-pop menu-pop--inline" role="menu">
+                {order.status !== "cancelado" && (
+                  <button
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setMenuOpen(false);
+                      onPay(order);
+                    }}
+                  >
+                    Receber
+                  </button>
+                )}
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="danger"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    onCancel(order);
+                  }}
+                >
+                  Cancelar
+                </button>
+              </span>
+            )}
+          </span>
           {nextAction && (
             <Button
               variant={nextAction.variant}

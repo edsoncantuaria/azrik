@@ -250,7 +250,11 @@ test("cancelar pedido pelo modal do sistema (nunca diálogo nativo)", async ({
 
   await page.goto("/painel");
   await expect(page.getByRole("heading", { name: "Pedidos" })).toBeVisible();
-  await page.getByRole("button", { name: "Cancelar" }).first().click();
+  await page
+    .getByRole("button", { name: /Ações do pedido/ })
+    .first()
+    .click();
+  await page.getByRole("menuitem", { name: "Cancelar" }).first().click();
 
   // modal do sistema (alertdialog)
   const dialog = page.getByRole("alertdialog", { name: "Cancelar pedido" });

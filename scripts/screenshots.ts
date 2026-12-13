@@ -176,9 +176,15 @@ async function main() {
     await page.goto(`${baseURL}/painel`, { waitUntil: "networkidle" });
     await page.waitForTimeout(500);
     await snap(page, "painel-pedidos-1440.png");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.waitForTimeout(400);
+    await snap(page, "painel-pedidos-390.png");
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.waitForTimeout(400);
 
     // PaymentSheet aberto num pedido com pagamento parcial + Recibo
-    await page.getByRole("button", { name: "Receber" }).first().click();
+    await page.getByRole("button", { name: /Ações do pedido/ }).first().click();
+    await page.getByRole("menuitem", { name: "Receber" }).first().click();
     await page.waitForTimeout(400);
     await snap(page, "pagamento-1440.png");
     await page.getByRole("button", { name: "Ver recibo" }).first().click();
