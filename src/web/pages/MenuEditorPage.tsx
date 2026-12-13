@@ -19,8 +19,8 @@ export function MenuEditorPage() {
   const reduced = useReducedMotion();
   const [categories, setCategories] = useState<EditorCategory[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const [newCat, setNewCat] = useState("");
+  const [newCatOpen, setNewCatOpen] = useState(false);
   const [editingItem, setEditingItem] = useState<EditorItem | null>(null);
   const [deleteItem, setDeleteItem] = useState<EditorItem | null>(null);
   const [deleteCategory, setDeleteCategory] = useState<EditorCategory | null>(null);
@@ -29,13 +29,16 @@ export function MenuEditorPage() {
     try {
       const data = await api<{ categories: EditorCategory[] }>("/api/menu");
       setCategories(data.categories);
-      setError(null);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Não foi possível carregar o cardápio.");
+      show(
+        err instanceof ApiError ? err.message : "Não foi possível carregar o cardápio.",
+        "error",
+        { label: "Tentar novamente", run: () => void load() },
+      );
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [show]);
 
   useEffect(() => {
     void load();
@@ -50,6 +53,7 @@ export function MenuEditorPage() {
         body: JSON.stringify({ name: newCat.trim() }),
       });
       setNewCat("");
+      setNewCatOpen(false);
       await load();
       show("Categoria adicionada.", "success");
     } catch (err) {
@@ -150,6 +154,10 @@ export function MenuEditorPage() {
             Organize categorias, itens, opções e fotos. O que você esconder some do cliente.
           </p>
         </div>
+        <Button size="sm" onClick={() => setNewCatOpen(true)}>
+          <IconPlus size={16} />
+          Nova categoria
+        </Button>
         {establishment && (
           <a
             href={`/c/${encodeURIComponent(establishment.slug)}`}
@@ -163,42 +171,12 @@ export function MenuEditorPage() {
         )}
       </header>
 
-      {error && (
-        <div
-          role="alert"
-          className="mb-4 p-4 rounded-2xl bg-[var(--guava-soft)] text-[var(--guava-deep)] font-bold text-sm"
-        >
-          {error}
-        </div>
-      )}
-
-      {/* Caixa "Nova categoria" — único destaque com contorno escuro na tela */}
-      <div className="plate plate--accent p-5 mb-6">
-        <form onSubmit={addCategory} className="flex flex-wrap items-end gap-3">
-          <div className="flex-1 min-w-[220px]">
-            <Field id="newCat" label="Nova categoria">
-              <Input
-                id="newCat"
-                value={newCat}
-                onChange={(e) => setNewCat(e.target.value)}
-                placeholder="Ex.: Bebidas"
-                maxLength={60}
-              />
-            </Field>
-          </div>
-          <Button type="submit">
-            <IconPlus size={18} />
-            Adicionar categoria
-          </Button>
-        </form>
-      </div>
-
       {loading ? (
         <CardSkeletonList count={3} />
       ) : categories.length === 0 ? (
         <EmptyState
           title="Cardápio vazio"
-          description="Adicione sua primeira categoria acima para começar a montar o cardápio."
+          description="Crie a primeira categoria para começar a montar o cardápio."
         />
       ) : (
         categories.map((cat, idx) => (
@@ -230,6 +208,33 @@ export function MenuEditorPage() {
         />
       )}
 
+      <Modal
+        open={newCatOpen}
+        title="Nova categoria"
+        onClose={() => setNewCatOpen(false)}
+        actions={
+          <>
+            <Button variant="ghost" onClick={() => setNewCatOpen(false)}>
+              Voltar
+            </Button>
+            <Button type="submit" form="nova-categoria">
+              Adicionar categoria
+            </Button>
+          </>
+        }
+      >
+        <form id="nova-categoria" onSubmit={addCategory} className="grid gap-4">
+          <Field id="newCat" label="Nova categoria">
+            <Input
+              id="newCat"
+              value={newCat}
+              onChange={(e) => setNewCat(e.target.value)}
+              placeholder="Ex.: Bebidas"
+              maxLength={60}
+            />
+          </Field>
+        </form>
+      </Modal>
       <Modal
         open={Boolean(deleteItem)}
         title="Remover item"
