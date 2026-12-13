@@ -5,50 +5,45 @@ interface BrandProps {
 }
 
 export function BrandMark({
-  tone: _tone = "dark",
+  tone = "dark",
   size = 40,
 }: {
   tone?: "dark" | "light";
   size?: number;
 }) {
-  const fill = "#722F37";
-  const stroke = "#722F37";
-  const dash = "none";
+  const bg = tone === "light" ? "#7D152B" : "#7D152B";
+  const border = "#FFD659";
+  const center = "#0B6166";
+
   return (
     <svg
       width={size}
       height={size}
-      viewBox="0 0 48 48"
+      viewBox="0 0 64 64"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       aria-hidden="true"
+      className="brand-tile-mark"
     >
       <path
-        d="M3 24C3 12.402 12.402 3 24 3H41C43.209 3 45 4.791 45 7V41C45 43.209 43.209 45 41 45H7C4.791 45 3 43.209 3 41V24Z"
-        fill={fill}
-        stroke={stroke}
-        strokeWidth="2.5"
+        d="M4 16C4 9.373 9.373 4 16 4H48C54.627 4 60 9.373 60 16V48C60 54.627 54.627 60 48 60H10C6.686 60 4 57.314 4 54V16Z"
+        fill={bg}
+        stroke={border}
+        strokeWidth="3.5"
       />
       <path
-        d="M7.5 24C7.5 14.887 14.887 7.5 24 7.5H40.5V40.5H7.5V24Z"
-        stroke={dash}
-        strokeWidth="1.5"
-        strokeDasharray="2 3"
+        d="M32 14 50 32 32 50 14 32Z"
+        stroke={border}
+        strokeWidth="4"
+        strokeLinejoin="round"
       />
-      <path
-        d="M32.5 16.5C30.4 14.3 27.4 13 24 13C17.4 13 12.5 17.8 12.5 24C12.5 30.2 17.4 35 24 35C27.5 35 30.6 33.5 32.7 31.2"
-        stroke="#FFFFFF"
-        strokeWidth="5.2"
-        strokeLinecap="round"
-      />
-      <circle cx="29.5" cy="24" r="4.5" fill="#FFFFFF" stroke="#722F37" strokeWidth="2" />
-      <circle cx="28.3" cy="22.8" r="1.2" fill="#722F37" />
+      <circle cx="32" cy="32" r="7.5" fill={center} stroke="#FFF6E3" strokeWidth="2.5" />
     </svg>
   );
 }
 
-export function Brand({ tone = "dark", size = 40, showWordmark = true }: BrandProps) {
-  const color = "var(--ink)";
+export function Brand({ tone = "dark", size = 38, showWordmark = true }: BrandProps) {
+  const color = tone === "light" ? "var(--papel)" : "var(--tinta)";
   return (
     <span className="inline-flex items-center gap-2.5 no-underline" style={{ color }}>
       <BrandMark tone={tone} size={size} />
@@ -56,9 +51,10 @@ export function Brand({ tone = "dark", size = 40, showWordmark = true }: BrandPr
         <span
           className="font-display"
           style={{
-            fontSize: 15,
+            fontSize: Math.max(18, Math.round(size * 0.62)),
             lineHeight: 1,
-            fontWeight: 600,
+            fontWeight: 500,
+            letterSpacing: "0.01em",
           }}
         >
           Azrik

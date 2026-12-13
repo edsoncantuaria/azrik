@@ -1,91 +1,155 @@
-/* Azrik — Design Tokens (Azulejo & Feira / Azulejo da Noite) */
+/* Azrik — Design Tokens (Parede de Azulejos & Passagem da Cozinha)
+   Identidade declarada:
+   - Campo vinho #7D152B (fundo dominante) · vinho fundo #5E0E20 · vinho tinta #4A0A19
+   - Teal-azulejo #0B6166 (faixa, estações, trilho) · teal fundo #07474B
+   - Amarelo-feira #FFD659 (CTA, carimbo pronto, toldo)
+   - Papel de comanda #FFF6E3 · tinta #33101B
+   - Tipografia: Fraunces Variable (display) + Nunito (UI), escala modular ratio 1.25 (Major Third)
+   - Ritmo espacial: múltiplos de 8px (--sp-1 .. --sp-12) */
 :root {
   /* Tipografia */
-  --font-display: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-body: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Fraunces Variable", "Fraunces", Georgia, serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
 
-  /* Escala tipográfica */
-  --text-xs: 0.6875rem;
-  --text-sm: 0.8125rem;
-  --text-base: 0.8125rem;
-  --text-lg: 0.875rem;
-  --text-xl: 1rem;
-  --text-2xl: 1.25rem;
-  --text-3xl: 1.375rem;
-  --text-hero: 2.375rem;
+  /* Escala tipográfica modular (ratio 1.25 — Major Third, base 16px) */
+  --type-ratio: 1.25;
+  --step--1: 0.8rem; /* 12.8px — selos e rótulos em caixa alta */
+  --step-0: 1rem; /* 16px   — corpo base */
+  --step-1: 1.25rem; /* 20px   — subtítulo e itens de comanda */
+  --step-2: 1.5625rem; /* 25px   — títulos de bloco e números de mesa */
+  --step-3: 1.953rem; /* 31.25px — títulos secundários */
+  --step-4: 2.441rem; /* 39.06px — h2 mobile / destaques */
+  --step-5: 3.052rem; /* 48.8px  — h2 desktop */
+  --step-6: 3.815rem; /* 61px    — fecho desktop */
+  --step-hero: clamp(2.441rem, 5.2vw, 4.768rem); /* 39px -> 76.3px */
 
-  /* Paleta Claro — Azulejo & Feira */
-  --bg-tile: #f7f8fa;
-  --bg-tile-alt: #eef0f3;
+  /* Compatibilidade com telas do app */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 0.9375rem;
+  --text-lg: 1.0625rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5625rem;
+  --text-3xl: 1.953rem;
+  --text-hero: var(--step-hero);
+
+  /* Espaçamento em múltiplos de 8px */
+  --sp-05: 4px;
+  --sp-1: 8px;
+  --sp-2: 16px;
+  --sp-3: 24px;
+  --sp-4: 32px;
+  --sp-5: 40px;
+  --sp-6: 48px;
+  --sp-7: 56px;
+  --sp-8: 64px;
+  --sp-10: 80px;
+  --sp-12: 96px;
+
+  /* Paleta Azrik declarada */
+  --vinho: #7d152b;
+  --vinho-hover: #681023;
+  --vinho-fundo: #5e0e20;
+  --vinho-tinta: #4a0a19;
+
+  --teal-azulejo: #0b6166;
+  --teal-fundo: #07474b;
+  --teal-claro: #e4f2f2;
+
+  --amarelo: #ffd659;
+  --amarelo-hover: #f2c43d;
+  --amarelo-tinta: #7c4f00;
+
+  --papel: #fff6e3;
+  --papel-claro: #fcf8ef;
+  --papel-borda: #e5d5b7;
+  --tinta: #33101b;
+  --tinta-suave: #623745;
+
+  /* Mapeamento para tokens legados do app */
+  --bg-tile: #faf4e8;
+  --bg-tile-alt: #f3ead7;
   --surface: #ffffff;
-  --surface-tint: #f7f8fa;
+  --surface-tint: #fff6e3;
 
-  --teal: #1f2328;
-  --teal-hover: #000000;
-  --teal-deep: #1a1d21;
-  --teal-soft: #eef0f3;
+  --teal: #0b6166;
+  --teal-hover: #07474b;
+  --teal-deep: #07474b;
+  --teal-soft: #e4f2f2;
 
-  --tangerine: #722f37;
-  --tangerine-hover: #5e2630;
-  --tangerine-deep: #4a1e26;
-  --tangerine-soft: #eef0f3;
+  --tangerine: #7d152b;
+  --tangerine-hover: #5e0e20;
+  --tangerine-deep: #4a0a19;
+  --tangerine-soft: #fae8ec;
 
-  --butter: #eef0f3;
-  --butter-deep: #4b5563;
-  --butter-soft: #f7f8fa;
+  --butter: #ffd659;
+  --butter-deep: #7c4f00;
+  --butter-soft: #fff6d6;
 
-  --guava: #b42318;
-  --guava-deep: #b42318;
-  --guava-soft: #f7f8fa;
+  --guava: #7d152b;
+  --guava-deep: #7d152b;
+  --guava-soft: #fae8ec;
 
-  --herb: #146c2e;
-  --herb-soft: #eef0f3;
+  --herb: #0b6166;
+  --herb-soft: #e4f2f2;
 
-  --ink: #1a1d21;
-  --ink-deep: #1a1d21;
-  --ink-muted: #4b5563;
-  --border-tile: #e3e6ea;
-  --border-soft: #e3e6ea;
+  --ink: #33101b;
+  --ink-deep: #33101b;
+  --ink-muted: #623745;
+  --border-tile: #e5d5b7;
+  --border-soft: #dfd0b5;
 
-  /* Paleta Escuro — Azulejo da Noite (Cozinha KDS) */
-  --night-bg: #f7f8fa;
-  --night-surface: #ffffff;
-  --night-surface-2: #f7f8fa;
-  --night-border: #e3e6ea;
-  --night-ink: #1a1d21;
-  --night-muted: #4b5563;
-  --night-ok: #146c2e;
-  --night-warn: #b54708;
-  --night-late: #b42318;
+  /* Cozinha KDS — passagem escura/teal */
+  --night-bg: #07383c;
+  --night-surface: #0b4c51;
+  --night-surface-2: #07474b;
+  --night-border: #176f75;
+  --night-ink: #fff6e3;
+  --night-muted: #cbe4e5;
+  --night-ok: #7ee3de;
+  --night-warn: #ffd659;
+  --night-late: #ff98ab;
 
-  /* Formas — Arco de azulejo */
-  --radius-arc-lg: 6px;
-  --radius-arc-md: 6px;
-  --radius-arc-sm: 4px;
-  --radius-arc-right: 6px;
-  --radius-pill: 6px;
+  /* Formas orgânicas de azulejo e pílulas da feira */
+  --radius-azulejo: 16px 16px 16px 4px;
+  --radius-pilula: 999px 999px 999px 14px;
+  --radius-comanda: 8px 8px 4px 4px;
+  --radius-arc-lg: 16px 16px 16px 4px;
+  --radius-arc-md: 12px 12px 12px 4px;
+  --radius-arc-sm: 8px 8px 8px 2px;
+  --radius-arc-right: 12px;
+  --radius-pill: 999px;
 
-  /* Sombras: esmalte suave para conteúdo, chapada só para ações e 1-2 destaques */
-  --shadow-ceramic: none;
-  --shadow-ceramic-hover: none;
-  --shadow-plate: none;
-  --shadow-plate-sm: none;
-  --shadow-plate-night: none;
+  /* Padrões SVG locais de parede de azulejos */
+  --azulejo-claro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='144' height='144' viewBox='0 0 144 144'%3E%3Cg fill='none' stroke='%23FFF6E3' stroke-opacity='.09' stroke-width='2'%3E%3Cpath d='M72 18 126 72 72 126 18 72Z'/%3E%3Cpath d='M72 42 102 72 72 102 42 72Z'/%3E%3C/g%3E%3Ccircle cx='72' cy='72' r='5' fill='%23FFD659' fill-opacity='.28'/%3E%3Ccircle cx='0' cy='0' r='4' fill='%230B6166' fill-opacity='.5'/%3E%3Ccircle cx='144' cy='0' r='4' fill='%230B6166' fill-opacity='.5'/%3E%3Ccircle cx='0' cy='144' r='4' fill='%230B6166' fill-opacity='.5'/%3E%3Ccircle cx='144' cy='144' r='4' fill='%230B6166' fill-opacity='.5'/%3E%3C/svg%3E");
+  --rejunte-claro:
+    linear-gradient(rgba(255, 246, 227, 0.09) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255, 246, 227, 0.09) 2px, transparent 2px);
+  --rejunte-papel:
+    linear-gradient(rgba(125, 21, 43, 0.06) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(125, 21, 43, 0.06) 2px, transparent 2px);
 
-  /* Padrões SVG locais */
-  --pattern-estrela: none;
-  --pattern-arco: none;
-  --pattern-noite: none;
+  --pattern-estrela: var(--azulejo-claro);
+  --pattern-arco: var(--azulejo-claro);
+  --pattern-noite: var(--azulejo-claro);
 
-  /* Movimento */
-  --dur-fast: 160ms;
-  --dur-base: 280ms;
-  --dur-slow: 420ms;
-  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Sombras */
+  --shadow-ceramic: 0 2px 8px rgba(51, 16, 27, 0.08);
+  --shadow-ceramic-hover: 0 8px 20px rgba(51, 16, 27, 0.14);
+  --shadow-plate: 0 4px 0 var(--vinho-tinta);
+  --shadow-plate-sm: 0 3px 0 var(--vinho-tinta);
+  --shadow-plate-night: 0 8px 24px rgba(4, 24, 26, 0.35);
+
+  /* Movimento (só transform/opacity, mecânico para o trilho) */
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 640ms;
+  --ease-rail: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in: cubic-bezier(0.4, 0, 1, 1);
-  --ease-spring: cubic-bezier(0.22, 1.15, 0.36, 1);
+  --ease-spring: cubic-bezier(0.22, 1.12, 0.36, 1);
 
-  /* Dimensões da Barra de Balcão */
+  /* Dimensões e foco */
   --rail-width: 116px;
-  --focus-ring: 2px solid #722f37;
+  --focus-ring: 3px solid var(--amarelo);
 }

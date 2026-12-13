@@ -1,14 +1,26 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" fill="none">
-  <rect width="1280" height="640" fill="#F1F8F7"/>
-  <rect width="1280" height="16" fill="#722F37"/>
-  <rect x="0" y="624" width="1280" height="16" fill="#FFFFFF"/>
-  <g transform="translate(88, 128)">
-    <path d="M6 48C6 24.804 24.804 6 48 6H82C86.418 6 90 9.582 90 14V82C90 86.418 86.418 90 82 90H14C9.582 90 6 86.418 6 82V48Z" fill="#722F37" stroke="#722F37" stroke-width="5"/>
-    <path d="M65 33C60.8 28.6 54.8 26 48 26C34.8 26 25 35.6 25 48C25 60.4 34.8 70 48 70C55 70 61.2 67 65.4 62.4" stroke="#F1F8F7" stroke-width="10.4" stroke-linecap="round"/>
-    <circle cx="59" cy="48" r="9" fill="#FFFFFF" stroke="#722F37" stroke-width="4"/>
-    <text x="120" y="68" font-family="Georgia, serif" font-size="68" font-weight="800" fill="#072B2E">Azrik</text>
+  <defs>
+    <pattern id="azulejo" width="128" height="128" patternUnits="userSpaceOnUse">
+      <path d="M0 0H128V128H0Z" stroke="#FFF6E3" stroke-opacity="0.09" stroke-width="2"/>
+      <path d="M64 16 112 64 64 112 16 64Z" stroke="#FFF6E3" stroke-opacity="0.09" stroke-width="2"/>
+      <circle cx="64" cy="64" r="4" fill="#FFD659" fill-opacity="0.28"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="640" fill="#7D152B"/>
+  <rect width="1280" height="640" fill="url(#azulejo)"/>
+  <rect width="1280" height="16" fill="#07474B"/>
+  <rect y="16" width="1280" height="6" fill="#FFD659"/>
+  <g transform="translate(88, 96)">
+    <path d="M4 16C4 9.373 9.373 4 16 4H48C54.627 4 60 9.373 60 16V48C60 54.627 54.627 60 48 60H10C6.686 60 4 57.314 4 54V16Z" fill="#5E0E20" stroke="#FFD659" stroke-width="3.5"/>
+    <path d="M32 14 50 32 32 50 14 32Z" stroke="#FFD659" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="32" cy="32" r="7.5" fill="#0B6166" stroke="#FFF6E3" stroke-width="2.5"/>
+    <text x="84" y="46" font-family="Georgia, serif" font-size="44" font-weight="600" fill="#FFF6E3">Azrik</text>
   </g>
-  <text x="88" y="330" font-family="Georgia, serif" font-size="56" font-weight="800" fill="#072B2E">O pedido sai da mesa</text>
-  <text x="88" y="400" font-family="Georgia, serif" font-size="56" font-weight="800" fill="#722F37">e chega na cozinha.</text>
-  <text x="88" y="476" font-family="system-ui, sans-serif" font-size="28" font-weight="600" fill="#2B595D">Cardápio digital por QR e pedidos ao vivo para quem serve de verdade.</text>
+  <text x="88" y="296" font-family="Georgia, serif" font-size="72" font-weight="400" fill="#FFF6E3">Da mesa à cozinha,</text>
+  <text x="88" y="378" font-family="Georgia, serif" font-size="72" font-style="italic" font-weight="300" fill="#FFD659">sem comanda perdida.</text>
+  <text x="88" y="454" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#FFF6E3" fill-opacity="0.92">Cardápio digital por QR, passagem da cozinha ao vivo e conta na mesa.</text>
+  <g transform="translate(88, 504)">
+    <rect width="380" height="58" rx="29" fill="#FFD659"/>
+    <text x="34" y="37" font-family="system-ui, sans-serif" font-size="22" font-weight="800" fill="#33101B">Pedidos · QR · Cozinha · Conta</text>
+  </g>
 </svg>

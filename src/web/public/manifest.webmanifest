@@ -1,13 +1,13 @@
 {
   "name": "Azrik",
   "short_name": "Azrik",
-  "description": "Cardápio digital e pedidos ao vivo para quem serve de verdade.",
+  "description": "Cardápio digital por QR, pedidos ao vivo na passagem da cozinha e conta da mesa.",
   "lang": "pt-BR",
   "start_url": "/painel",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#F7F8FA",
-  "theme_color": "#FFFFFF",
+  "background_color": "#FFF6E3",
+  "theme_color": "#7D152B",
   "icons": [
     { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
