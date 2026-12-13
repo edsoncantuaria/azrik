@@ -122,16 +122,16 @@ Cada regra abaixo é aplicada no servidor (autoridade) e coberta por teste.
 
 ## Capturas
 
-| Landing | Cardápio no celular |
-| --- | --- |
+| Landing                                                | Cardápio no celular                                                      |
+| ------------------------------------------------------ | ------------------------------------------------------------------------ |
 | ![Landing do Azrik](docs/screenshots/landing-1440.png) | ![Cardápio por QR no celular](docs/screenshots/cardapio-cliente-360.png) |
 
-| Painel de pedidos | Cozinha (KDS) |
-| --- | --- |
+| Painel de pedidos                                                      | Cozinha (KDS)                                                            |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | ![Painel de pedidos ao vivo](docs/screenshots/painel-pedidos-1440.png) | ![Tela da cozinha com colunas de pedidos](docs/screenshots/kds-1920.png) |
 
-| Mesas e QR | Relatórios |
-| --- | --- |
+| Mesas e QR                                                        | Relatórios                                                                            |
+| ----------------------------------------------------------------- | ------------------------------------------------------------------------------------- |
 | ![Mesas com QR para imprimir](docs/screenshots/mesas-qr-1440.png) | ![Relatório do período com receita e a receber](docs/screenshots/relatorios-1440.png) |
 
 Mais capturas (pagamento, recibo, conta da mesa, editor de cardápio, onboarding, acompanhamento do cliente) em [`docs/screenshots/`](docs/screenshots/).

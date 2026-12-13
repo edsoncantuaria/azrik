@@ -5,6 +5,7 @@ import os from "node:os";
 import sharp from "sharp";
 import { buildApp } from "../src/server/app.js";
 import { loadConfig } from "../src/server/config.js";
+import { dayKey } from "../src/server/domain/daily-number.js";
 import type { FastifyInstance } from "fastify";
 
 function cookieHeader(setCookie: string | string[] | undefined): string {
@@ -396,7 +397,7 @@ describe("IDOR: usuário B não acessa recursos de A", () => {
     const b = await register(ctx.app, { name: "Casa B", email: "b6@idor.com", slug: "idor-b6" });
     await setupFull(ctx.app, a.cookie);
 
-    const today = new Date().toISOString().slice(0, 10);
+    const today = dayKey(new Date()); // day_key do pedido usa America/Sao_Paulo, nao UTC
     const repA = await ctx.app.inject({
       method: "GET",
       url: `/api/reports/summary?from=${today}&to=${today}`,
