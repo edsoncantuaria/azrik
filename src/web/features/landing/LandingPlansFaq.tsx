@@ -137,7 +137,7 @@ export function LandingPlansFaq() {
                 Pronto para montar seu cardápio digital?
               </h2>
               <p className="text-sm text-[var(--ink-muted)]">
-                Crie uma conta de teste ou fale comigo para implantar na sua casa.
+                Crie uma conta de teste ou entre em contato para implantar na sua casa.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">

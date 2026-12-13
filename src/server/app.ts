@@ -221,7 +221,7 @@ export async function buildApp(config: AppConfig): Promise<FastifyInstance> {
     req.log.error(err);
     return reply.status(500).send({
       error: "internal_error",
-      message: "Algo deu errado do nosso lado.",
+      message: "Algo deu errado no servidor.",
       tip: "Tente de novo. Se continuar, recarregue a página.",
     });
   });
