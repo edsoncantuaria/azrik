@@ -45,7 +45,7 @@ export function BagPanel({
           <div className="flex items-center justify-between gap-3">
             <div>
               <h2 className="font-display text-xl text-white m-0">Sua sacola</h2>
-              <p className="text-xs text-[var(--teal-soft)] mt-0.5" aria-live="polite">
+              <p className="text-xs text-[var(--ink-muted)] mt-0.5" aria-live="polite">
                 {label}
               </p>
             </div>
@@ -60,7 +60,7 @@ export function BagPanel({
 
           <div className="bag-aside__list">
             {cart.length === 0 ? (
-              <p className="text-[var(--teal-soft)]">
+              <p className="text-[var(--ink-muted)]">
                 {canOrder
                   ? "Toque no + de um item para montar seu pedido."
                   : "Cardápio em modo consulta."}
@@ -78,7 +78,7 @@ export function BagPanel({
           </div>
 
           <div className="flex items-baseline justify-between">
-            <span className="text-sm font-bold text-[var(--teal-soft)]">Total</span>
+            <span className="text-sm font-bold text-[var(--ink-muted)]">Total</span>
             <span
               className="font-display text-2xl font-black text-white tabular-nums"
               data-bag-total=""
@@ -115,7 +115,7 @@ export function BagPanel({
               {cartCount}
             </span>
             <div className="min-w-0">
-              <p className="text-xs text-[var(--teal-soft)] truncate">{label}</p>
+              <p className="text-xs text-[var(--ink-muted)] truncate">{label}</p>
               <p className="font-display text-lg font-black text-white tabular-nums">
                 {formatBRL(cartTotal)}
               </p>

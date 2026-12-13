@@ -21,15 +21,15 @@ export function TagTile({ tag }: { tag: string }) {
 
 export function ConnectionPill({
   status,
-  dark = false,
+  dark: _dark = false,
 }: {
   status: "connecting" | "open" | "closed";
   dark?: boolean;
 }) {
   const isOpen = status === "open";
   const label = isOpen ? "Ao vivo" : "Reconectando...";
-  const bg = dark ? (isOpen ? "#051619" : "#3b131c") : isOpen ? "#06383b" : "#fde0e6";
-  const color = dark ? (isOpen ? "#46e0d0" : "#ff7a92") : isOpen ? "#ffffff" : "#b02542";
+  const bg = "#EEF0F3";
+  const color = isOpen ? "#146C2E" : "#B42318";
 
   return (
     <span
@@ -44,7 +44,7 @@ export function ConnectionPill({
           width: 9,
           height: 9,
           borderRadius: "50%",
-          background: isOpen ? "#46e0d0" : "#f05d78",
+          background: isOpen ? "#146C2E" : "#B42318",
           display: "inline-block",
         }}
         aria-hidden="true"

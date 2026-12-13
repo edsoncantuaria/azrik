@@ -58,10 +58,10 @@ export function LandingHero() {
           >
             <div className="hero-stage__head">
               <span>Balcão · Cantina do Largo</span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#051619] text-[#46e0d0] text-xs font-extrabold">
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#EEF0F3] text-[#146C2E] text-xs font-extrabold">
                 <span
                   className={animated ? "pulse-dot" : ""}
-                  style={{ width: 7, height: 7, borderRadius: "50%", background: "#46e0d0" }}
+                  style={{ width: 7, height: 7, borderRadius: "50%", background: "#146C2E" }}
                   aria-hidden="true"
                 />
                 Ao vivo
@@ -101,10 +101,10 @@ export function LandingHero() {
                   <p className="text-xs text-[var(--night-muted)] mb-2">#023 · agora</p>
                   <div className="grid gap-1 text-xs font-bold mb-3">
                     <span>
-                      <strong className="text-[var(--butter)]">1x</strong> Pão com picanha
+                      <strong className="text-[var(--tangerine)]">1x</strong> Pão com picanha
                     </span>
                     <span>
-                      <strong className="text-[var(--butter)]">1x</strong> Suco do dia
+                      <strong className="text-[var(--tangerine)]">1x</strong> Suco do dia
                     </span>
                   </div>
                   <span className="inline-block px-3 py-1 rounded-full bg-[var(--teal)] text-[var(--surface)] text-xs font-extrabold">
@@ -124,7 +124,7 @@ export function LandingHero() {
               <ProofCounter key={item.label} target={item.target} label={item.label} />
             ))}
           </div>
-          <p className="text-xs text-[var(--teal-soft)] mt-3">
+          <p className="text-xs text-[var(--ink-muted)] mt-3">
             Números medidos neste repositório (contagem de testes e telas).
           </p>
         </div>
