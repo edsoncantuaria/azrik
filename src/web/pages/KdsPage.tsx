@@ -132,7 +132,9 @@ export function KdsPage() {
       <main id="conteudo" className="kds-main">
         <header className="kds-topbar">
           <div>
-            <h1 className="font-display text-[17px] font-semibold text-[var(--night-ink)] m-0">Cozinha</h1>
+            <h1 className="font-display text-[17px] font-semibold text-[var(--night-ink)] m-0">
+              Cozinha
+            </h1>
             <p className="text-xs font-bold text-[var(--night-muted)] mt-1 tabular-nums">
               {establishment?.name ?? "Azrik"} ·{" "}
               {ORDER_COLUMNS.map(
