@@ -28,4 +28,4 @@ Não envie senhas, tokens ou dados reais de clientes. Se precisar compartilhar a
 
 ## Divulgação coordenada
 
-Mantenha o reporte privado até haver correção disponível. Combine o prazo de divulgação comigo na resposta do e-mail. Se quiser crédito público pelo reporte, inclua como prefere ser citado.
+Mantenha o reporte privado até haver correção disponível. Combine o prazo de divulgação na resposta do e-mail. Se quiser crédito público pelo reporte, inclua como prefere ser citado.
