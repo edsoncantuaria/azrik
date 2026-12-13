@@ -183,7 +183,10 @@ async function main() {
     await page.waitForTimeout(400);
 
     // PaymentSheet aberto num pedido com pagamento parcial + Recibo
-    await page.getByRole("button", { name: /Ações do pedido/ }).first().click();
+    await page
+      .getByRole("button", { name: /Ações do pedido/ })
+      .first()
+      .click();
     await page.getByRole("menuitem", { name: "Receber" }).first().click();
     await page.waitForTimeout(400);
     await snap(page, "pagamento-1440.png");
