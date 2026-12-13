@@ -25,7 +25,7 @@ QR menu and live orders for small restaurants, cafés and food trucks. Customers
 
 ## What it is
 
-Azrik is a single-process Node.js web app for small food businesses. The owner manages the menu and tables (QR codes), customers order from their phone, and the kitchen/counter panel receives orders live over WebSocket. The UI is in Brazilian Portuguese (PT-BR).
+Azrik is a single-process Node.js web app for small food businesses. The owner manages the menu and tables (QR codes), customers order from their phone, and the kitchen/counter panel receives orders live over WebSocket. The UI is in Brazilian Portuguese (PT-BR). The orders board opens clean: one primary action, search and chips, secondary actions in menus, empty columns collapsed and waiting time that turns red.
 
 ## What it is not
 

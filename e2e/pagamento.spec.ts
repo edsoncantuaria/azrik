@@ -21,7 +21,7 @@ test("ciclo completo de pagamento: balcão, integral, metade, parcelado, recibo,
   await expect(page.getByRole("heading", { name: "Pedidos" })).toBeVisible();
 
   // 1. Criar pedido de balcão pela UI e pagar integral
-  await page.getByRole("button", { name: "Novo pedido" }).click();
+  await page.getByRole("button", { name: "Novo pedido" }).first().click();
   const counterDialog = page.getByRole("dialog", { name: "Novo pedido" });
   await expect(counterDialog).toBeVisible();
   await runAxe(page, "CounterOrderSheet 1440");
@@ -33,7 +33,8 @@ test("ciclo completo de pagamento: balcão, integral, metade, parcelado, recibo,
 
   const card1 = page.locator("article", { hasText: "Ana Balcão" }).first();
   await expect(card1).toBeVisible();
-  await card1.getByRole("button", { name: "Receber" }).click();
+  await card1.getByRole("button", { name: /Ações do pedido/ }).click();
+  await card1.getByRole("menuitem", { name: "Receber" }).click();
   const payDialog = page.getByRole("dialog", { name: /Receber/i });
   await expect(payDialog).toBeVisible();
   await runAxe(page, "PaymentSheet 1440");
@@ -44,7 +45,7 @@ test("ciclo completo de pagamento: balcão, integral, metade, parcelado, recibo,
   await expect(card1.getByText("Pago", { exact: true })).toBeVisible();
 
   // 2. Outro pedido -> metade -> pagar o resto
-  await page.getByRole("button", { name: "Novo pedido" }).click();
+  await page.getByRole("button", { name: "Novo pedido" }).first().click();
   await counterDialog.getByLabel("Cliente (opcional)").fill("Bruno Metade");
   await counterDialog.getByLabel("Buscar no cardápio").fill("Brownie");
   await counterDialog.getByRole("button", { name: "Adicionar Brownie" }).click();
@@ -52,7 +53,8 @@ test("ciclo completo de pagamento: balcão, integral, metade, parcelado, recibo,
   await expect(counterDialog).not.toBeVisible();
 
   const card2 = page.locator("article", { hasText: "Bruno Metade" }).first();
-  await card2.getByRole("button", { name: "Receber" }).click();
+  await card2.getByRole("button", { name: /Ações do pedido/ }).click();
+  await card2.getByRole("menuitem", { name: "Receber" }).click();
   await payDialog.getByRole("button", { name: "Metade" }).click();
   await payDialog.getByRole("button", { name: "Dinheiro" }).click();
   await payDialog.getByRole("button", { name: "Registrar pagamento" }).click();
@@ -63,7 +65,7 @@ test("ciclo completo de pagamento: balcão, integral, metade, parcelado, recibo,
   await payDialog.getByRole("button", { name: "Fechar" }).click();
 
   // 3. Outro pedido -> parcelado 3x -> dar baixa na 2ª parcela -> ver recibo
-  await page.getByRole("button", { name: "Novo pedido" }).click();
+  await page.getByRole("button", { name: "Novo pedido" }).first().click();
   await counterDialog.getByLabel("Cliente (opcional)").fill("Clara Parcela");
   await counterDialog.getByLabel("Buscar no cardápio").fill("Batata");
   await counterDialog.getByRole("button", { name: "Adicionar Batata rústica" }).click();
@@ -71,7 +73,8 @@ test("ciclo completo de pagamento: balcão, integral, metade, parcelado, recibo,
   await expect(counterDialog).not.toBeVisible();
 
   const card3 = page.locator("article", { hasText: "Clara Parcela" }).first();
-  await card3.getByRole("button", { name: "Receber" }).click();
+  await card3.getByRole("button", { name: /Ações do pedido/ }).click();
+  await card3.getByRole("menuitem", { name: "Receber" }).click();
   await payDialog.getByRole("button", { name: "Parcelado" }).click();
   await payDialog.getByLabel("Parcelas (2–12)").fill("3");
   await payDialog.getByRole("button", { name: "Registrar pagamento" }).click();

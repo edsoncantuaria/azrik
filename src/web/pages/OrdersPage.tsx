@@ -12,7 +12,6 @@ import { useAuth } from "../lib/auth";
 import { useReducedMotion, withViewTransition } from "../lib/motion";
 import { useWs } from "../lib/useWs";
 import { Button } from "../ui/Button";
-import { EmptyState } from "../ui/EmptyState";
 import { Field, Input } from "../ui/Field";
 import { IconArrowRight, IconBell, IconCheck, IconFlame, IconPlus } from "../ui/Icons";
 import { CardSkeletonList } from "../ui/Skeleton";
@@ -32,6 +31,9 @@ export function OrdersPage() {
   const [busyId, setBusyId] = useState<number | null>(null);
   const [showDelivered, setShowDelivered] = useState(false);
   const [enteredIds, setEnteredIds] = useState<Set<number>>(new Set());
+  const [headerMenu, setHeaderMenu] = useState(false);
+  const [query, setQuery] = useState("");
+  const [onlyUnpaid, setOnlyUnpaid] = useState(false);
   const seenRef = useRef<Set<number>>(new Set());
   const initRef = useRef(false);
 
@@ -80,8 +82,19 @@ export function OrdersPage() {
   }, [wsStatus, load]);
 
   const active = useMemo(
-    () => orders.filter((o) => ["novo", "preparando", "pronto"].includes(o.status)),
-    [orders],
+    () =>
+      orders.filter((o) => {
+        if (!["novo", "preparando", "pronto"].includes(o.status)) return false;
+        if (onlyUnpaid && (o.paymentSummary?.remainingCents ?? o.totalCents) <= 0) return false;
+        const q = query.trim().toLowerCase();
+        if (!q) return true;
+        return (
+          `${o.dailyNumber} ${o.customerName ?? ""} ${o.tableName ?? ""}`
+            .toLowerCase()
+            .includes(q) || o.items.some((item) => item.name.toLowerCase().includes(q))
+        );
+      }),
+    [orders, query, onlyUnpaid],
   );
   const delivered = useMemo(
     () => orders.filter((o) => o.status === "entregue" || o.status === "cancelado"),
@@ -98,6 +111,12 @@ export function OrdersPage() {
       withViewTransition(() => {
         setOrders((prev) => prev.map((o) => (o.id === order.id ? data.order : o)));
       }, reduced);
+      show(`Pedido ${order.dailyNumber} atualizado.`, "success", {
+        label: "Desfazer",
+        run: () => {
+          void move({ ...order, status }, order.status);
+        },
+      });
     } catch (err) {
       show(err instanceof ApiError ? err.message : "Não foi possível atualizar.", "error");
     } finally {
@@ -142,22 +161,40 @@ export function OrdersPage() {
 
         <div className="flex flex-wrap items-center gap-3">
           <ConnectionPill status={wsStatus} />
+          <span className="menu-wrap">
+            <Button
+              variant="ghost"
+              size="sm"
+              aria-haspopup="menu"
+              aria-expanded={headerMenu}
+              aria-label="Ações dos pedidos"
+              onClick={() => setHeaderMenu(!headerMenu)}
+            >
+              …
+            </Button>
+            {headerMenu && (
+              <span className="menu-pop menu-pop--down" role="menu">
+                <button
+                  type="button"
+                  role="menuitem"
+                  aria-pressed={showDelivered}
+                  onClick={() => {
+                    setShowDelivered(!showDelivered);
+                    setHeaderMenu(false);
+                  }}
+                >
+                  {showDelivered ? "Ocultar entregues/cancelados" : "Mostrar entregues/cancelados"}
+                </button>
+                <Link role="menuitem" to="/cozinha" onClick={() => setHeaderMenu(false)}>
+                  Abrir cozinha <IconArrowRight size={14} />
+                </Link>
+              </span>
+            )}
+          </span>
           <Button size="sm" onClick={() => setNewOrderOpen(true)}>
             <IconPlus size={16} />
             Novo pedido
           </Button>
-          <label className="check-row px-3.5 rounded-full bg-[var(--surface)] border border-[var(--border-soft)] text-sm">
-            <input
-              type="checkbox"
-              checked={showDelivered}
-              onChange={(e) => setShowDelivered(e.target.checked)}
-            />
-            <span>Mostrar entregues/cancelados</span>
-          </label>
-          <Link to="/cozinha" className="btn btn--teal btn--sm">
-            Abrir cozinha
-            <IconArrowRight size={16} />
-          </Link>
         </div>
       </header>
 
@@ -174,13 +211,44 @@ export function OrdersPage() {
         <CardSkeletonList count={3} />
       ) : (
         <>
+          <div className="clean-toolbar">
+            <input
+              type="search"
+              className="search-input"
+              placeholder="Buscar pedido, cliente ou mesa"
+              aria-label="Buscar pedido, cliente ou mesa"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <button
+              type="button"
+              className={onlyUnpaid ? "chip-filter" : "chip-filter active"}
+              aria-pressed={!onlyUnpaid}
+              onClick={() => setOnlyUnpaid(false)}
+            >
+              Todos · {active.length}
+            </button>
+            <button
+              type="button"
+              className={onlyUnpaid ? "chip-filter active" : "chip-filter"}
+              aria-pressed={onlyUnpaid}
+              onClick={() => setOnlyUnpaid(true)}
+            >
+              Falta receber
+            </button>
+            {active.length === 0 && (
+              <Button size="sm" onClick={() => setNewOrderOpen(true)}>
+                Novo pedido
+              </Button>
+            )}
+          </div>
           <div className="orders-board" aria-live="polite">
             {ORDER_COLUMNS.map((col) => {
               const list = active.filter((o) => o.status === col.status);
               return (
                 <section
                   key={col.status}
-                  className="orders-col"
+                  className={list.length === 0 ? "orders-col orders-col--empty" : "orders-col"}
                   aria-labelledby={`col-${col.status}`}
                 >
                   <div className={`orders-col__head orders-col__head--${col.status}`}>
@@ -195,10 +263,7 @@ export function OrdersPage() {
 
                   <div className="orders-col__list">
                     {list.length === 0 ? (
-                      <EmptyState
-                        title={`Sem pedidos em ${col.title.toLowerCase()}`}
-                        description="Assim que um cliente enviar um pedido, ele aparece aqui ao vivo."
-                      />
+                      <p className="orders-col__empty">Sem pedidos aqui.</p>
                     ) : (
                       list.map((order) => (
                         <OrderCard
