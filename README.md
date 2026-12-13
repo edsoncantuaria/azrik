@@ -66,16 +66,16 @@ curl -s http://127.0.0.1:3000/api/health
 
 ## Screenshots
 
-| Landing | Menu on the customer phone |
-| --- | --- |
+| Landing                                                  | Menu on the customer phone                                       |
+| -------------------------------------------------------- | ---------------------------------------------------------------- |
 | ![Azrik landing page](docs/screenshots/landing-1440.png) | ![QR menu on a phone](docs/screenshots/cardapio-cliente-360.png) |
 
-| Orders panel | Kitchen (KDS) |
-| --- | --- |
+| Orders panel                                                   | Kitchen (KDS)                                                        |
+| -------------------------------------------------------------- | -------------------------------------------------------------------- |
 | ![Live orders panel](docs/screenshots/painel-pedidos-1440.png) | ![Kitchen display with order columns](docs/screenshots/kds-1920.png) |
 
-| Tables and QR codes | Reports |
-| --- | --- |
+| Tables and QR codes                                                   | Reports                                                                             |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
 | ![Tables with printable QR codes](docs/screenshots/mesas-qr-1440.png) | ![Period report with revenue and receivables](docs/screenshots/relatorios-1440.png) |
 
 More captures (payment, receipt, table bill, menu editor, onboarding) in [`docs/screenshots/`](docs/screenshots/).
