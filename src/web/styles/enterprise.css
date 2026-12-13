@@ -796,6 +796,10 @@ textarea {
   padding: 10px 12px;
   margin: 0;
 }
+/* Pedido novo/ativo: filete vinho fino (identidade Azrik). */
+.order-card--ativo {
+  border-left: 3px solid #722f37;
+}
 .wait-pill {
   background: #eef0f3;
   color: #5f6b7a;

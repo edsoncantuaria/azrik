@@ -42,7 +42,9 @@ export function OrderCard({ order, isNew, busy, onMove, onCancel, onPay }: Order
 
   return (
     <article
-      className={`plate p-4 grid gap-3 ${isNew ? "order-enter" : ""}`}
+      className={`plate p-4 grid gap-3 ${isNew ? "order-enter" : ""} ${
+        order.status === "novo" || order.status === "preparando" ? "order-card--ativo" : ""
+      }`}
       data-order-enter={isNew ? "true" : undefined}
     >
       <div className="flex items-start justify-between gap-2">
