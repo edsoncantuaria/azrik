@@ -176,13 +176,10 @@ export function LandingHero() {
               type="button"
               style={{ "--passo": stage.bay } as React.CSSProperties}
               onClick={advanceStage}
-              aria-label={`Comanda da Mesa 4. Estado atual: ${stage.label}. Ativar para ${
-                stageIndex === PASSAGEM_STAGES.length - 1
-                  ? "pendurar uma nova comanda."
-                  : "avançar."
-              }`}
+              aria-describedby="az-passagem-estado"
             >
               <span className="az-comanda__swing" key={animated ? swingTick : 0}>
+                <span className="sr-only">Comanda ativa:</span>
                 <span className="az-comanda__furo" aria-hidden="true" />
                 <span className="az-comanda__cab">
                   <span className="az-comanda__titulo">
@@ -213,7 +210,12 @@ export function LandingHero() {
           </div>
 
           <div className="az-passagem__pe">
-            <p className="az-passagem__estado" role="status" aria-live="polite">
+            <p
+              id="az-passagem-estado"
+              className="az-passagem__estado"
+              role="status"
+              aria-live="polite"
+            >
               {stage.statusText}
             </p>
             <button className="az-avancar" type="button" onClick={advanceStage}>

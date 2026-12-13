@@ -66,7 +66,6 @@ export function LandingSalaoConta() {
                     type="button"
                     className="az-mesa"
                     aria-pressed={pressed}
-                    aria-label={`Mesa ${mesa.n}, estado ${mesa.estado}. Ver comanda.`}
                     onClick={() => setSelectedMesaNum(mesa.n)}
                   >
                     <strong>Mesa {mesa.n}</strong>
@@ -74,6 +73,7 @@ export function LandingSalaoConta() {
                       <span aria-hidden="true">{mesa.icone}</span>
                       <span>{mesa.estado}</span>
                     </span>
+                    <span className="sr-only"> — ver comanda</span>
                   </button>
                 );
               })}

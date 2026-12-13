@@ -105,6 +105,7 @@ async function main() {
     await page.goto(`${baseURL}/`, { waitUntil: "networkidle" });
     await page.waitForTimeout(400);
     await snap(page, "og.png");
+    fs.copyFileSync(path.join(outDir, "og.png"), path.join(root, "src", "web", "public", "og.png"));
 
     // Landing mobile/tablet
     await page.setViewportSize({ width: 768, height: 1024 });
@@ -247,40 +248,30 @@ async function main() {
       console.log("  aviso: link do cardápio público não encontrado na página de mesas");
     }
 
-    // Preview GIF frames: capture landing demo interaction
+    // Preview GIF frames: capture interactive kitchen pass on landing
     console.log("  gerando frames do GIF...");
     const framesDir = path.join(root, "data", "gif-frames");
     fs.mkdirSync(framesDir, { recursive: true });
     await page.setViewportSize({ width: 960, height: 720 });
-    await page.goto(`${baseURL}/#demo`, { waitUntil: "networkidle" });
-    await page.waitForTimeout(600);
-    for (let i = 0; i < 6; i++) {
-      await page.screenshot({
-        path: path.join(framesDir, `frame-${String(i).padStart(2, "0")}.png`),
-      });
-      await page.waitForTimeout(250);
-    }
-    // interact
-    const montar = page.getByRole("button", { name: "Montar pedido" });
-    if (await montar.isVisible().catch(() => false)) {
-      await montar.click();
-      await page.waitForTimeout(400);
-      for (let i = 6; i < 10; i++) {
+    await page.goto(`${baseURL}/`, { waitUntil: "networkidle" });
+    await page.locator("#passagem").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(500);
+    let frameIdx = 0;
+    const snapFrame = async (count: number) => {
+      for (let i = 0; i < count; i++) {
         await page.screenshot({
-          path: path.join(framesDir, `frame-${String(i).padStart(2, "0")}.png`),
+          path: path.join(framesDir, `frame-${String(frameIdx++).padStart(2, "0")}.png`),
         });
-        await page.waitForTimeout(250);
+        await page.waitForTimeout(240);
       }
-      const enviar = page.getByRole("button", { name: "Enviar pedido" });
-      if (await enviar.isVisible().catch(() => false)) {
-        await enviar.click();
-        await page.waitForTimeout(400);
-        for (let i = 10; i < 16; i++) {
-          await page.screenshot({
-            path: path.join(framesDir, `frame-${String(i).padStart(2, "0")}.png`),
-          });
-          await page.waitForTimeout(250);
-        }
+    };
+    await snapFrame(4);
+    const passBtn = page.locator(".az-avancar");
+    for (let step = 0; step < 3; step++) {
+      if (await passBtn.isVisible().catch(() => false)) {
+        await passBtn.click();
+        await page.waitForTimeout(520);
+        await snapFrame(4);
       }
     }
 
