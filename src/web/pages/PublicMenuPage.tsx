@@ -159,7 +159,7 @@ export function PublicMenuPage() {
         <div className="wrap menu-hero__inner">
           <BrandMark tone="light" size={50} />
           <div>
-            <span className="inline-block px-3 py-0.5 rounded-full bg-[#06383B] text-[var(--butter)] text-xs font-extrabold mb-1">
+            <span className="inline-block px-3 py-0.5 rounded-full bg-[#EEF0F3] text-[var(--ink-muted)] text-xs font-extrabold mb-1">
               {establishment.city || "Cardápio digital"}
             </span>
             <h1 className="menu-hero__title">{establishment.name}</h1>

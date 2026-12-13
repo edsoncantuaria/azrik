@@ -5,15 +5,15 @@ interface BrandProps {
 }
 
 export function BrandMark({
-  tone = "dark",
+  tone: _tone = "dark",
   size = 40,
 }: {
   tone?: "dark" | "light";
   size?: number;
 }) {
-  const fill = tone === "dark" ? "#7A1F2B" : "#5C1622";
-  const stroke = tone === "dark" ? "#4D111C" : "#E8B93C";
-  const dash = tone === "dark" ? "#A34A58" : "#8A3A47";
+  const fill = "#722F37";
+  const stroke = "#722F37";
+  const dash = "none";
   return (
     <svg
       width={size}
@@ -37,18 +37,18 @@ export function BrandMark({
       />
       <path
         d="M32.5 16.5C30.4 14.3 27.4 13 24 13C17.4 13 12.5 17.8 12.5 24C12.5 30.2 17.4 35 24 35C27.5 35 30.6 33.5 32.7 31.2"
-        stroke="#FFF6EC"
+        stroke="#FFFFFF"
         strokeWidth="5.2"
         strokeLinecap="round"
       />
-      <circle cx="29.5" cy="24" r="4.5" fill="#E8B93C" stroke="#4D111C" strokeWidth="2" />
-      <circle cx="28.3" cy="22.8" r="1.2" fill="#FFF6EC" />
+      <circle cx="29.5" cy="24" r="4.5" fill="#FFFFFF" stroke="#722F37" strokeWidth="2" />
+      <circle cx="28.3" cy="22.8" r="1.2" fill="#722F37" />
     </svg>
   );
 }
 
 export function Brand({ tone = "dark", size = 40, showWordmark = true }: BrandProps) {
-  const color = tone === "dark" ? "var(--ink)" : "#FFF6EC";
+  const color = "var(--ink)";
   return (
     <span className="inline-flex items-center gap-2.5 no-underline" style={{ color }}>
       <BrandMark tone={tone} size={size} />
@@ -56,9 +56,9 @@ export function Brand({ tone = "dark", size = 40, showWordmark = true }: BrandPr
         <span
           className="font-display"
           style={{
-            fontSize: Math.max(21, size * 0.56),
+            fontSize: 15,
             lineHeight: 1,
-            fontWeight: 900,
+            fontWeight: 600,
           }}
         >
           Azrik

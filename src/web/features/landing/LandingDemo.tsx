@@ -127,7 +127,7 @@ export function LandingDemo() {
               <span className="font-display font-extrabold text-base">Cozinha</span>
               <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[var(--night-ok)]">
                 <span
-                  style={{ width: 8, height: 8, borderRadius: "50%", background: "#46e0d0" }}
+                  style={{ width: 8, height: 8, borderRadius: "50%", background: "#146C2E" }}
                   aria-hidden="true"
                 />
                 Ao vivo
@@ -158,10 +158,10 @@ export function LandingDemo() {
                   </div>
                   <div className="grid gap-1 text-sm font-bold mb-4">
                     <span>
-                      <strong className="text-[var(--butter)]">1x</strong> Pão com picanha
+                      <strong className="text-[var(--tangerine)]">1x</strong> Pão com picanha
                     </span>
                     <span>
-                      <strong className="text-[var(--butter)]">1x</strong> Suco do dia
+                      <strong className="text-[var(--tangerine)]">1x</strong> Suco do dia
                     </span>
                   </div>
                   <Button variant="butter" size="sm" fullWidth onClick={advanceKds}>

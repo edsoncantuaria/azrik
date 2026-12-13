@@ -105,7 +105,7 @@ export function KdsTicket({
         </div>
 
         {order.note && (
-          <p className="text-xs font-extrabold px-3 py-2 rounded-xl bg-[#051619] text-[var(--night-warn)] border border-[var(--night-border)]">
+          <p className="text-xs font-extrabold px-3 py-2 rounded-xl bg-[#EEF0F3] text-[var(--night-warn)] border border-[var(--night-border)]">
             Obs.: {order.note}
           </p>
         )}

@@ -77,7 +77,7 @@ export function LandingSections() {
               </span>
               <div>
                 <h3 className="font-display text-2xl text-white mb-2">Cozinha ao vivo</h3>
-                <p className="text-sm text-[var(--teal-soft)]">
+                <p className="text-sm text-[var(--ink-muted)]">
                   A KDS mostra pedidos novos, em preparo e prontos, com urgência por tempo, alerta
                   sonoro opcional e modo escuro feito para monitor de cozinha.
                 </p>
@@ -100,7 +100,7 @@ export function LandingSections() {
 
               <div className="bento-ops__subgrid">
                 <article className="plate p-5">
-                  <span className="inline-grid place-items-center w-11 h-11 rounded-xl bg-[var(--tangerine)] text-[var(--ink)] mb-3">
+                  <span className="inline-grid place-items-center w-11 h-11 rounded-xl bg-[#EEF0F3] text-[var(--tangerine)] mb-3">
                     <IconBook size={20} />
                   </span>
                   <h3 className="font-display text-xl mb-1">Cardápio claro</h3>

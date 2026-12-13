@@ -171,7 +171,7 @@ export function KdsPage() {
         {error && (
           <div
             role="alert"
-            className="mb-4 p-4 rounded-2xl bg-[#3b131c] text-[#ff7a92] font-bold text-sm border border-[#ff7a92]/40"
+            className="mb-4 p-4 rounded-2xl bg-[#722F37] text-[#B42318] font-bold text-sm border border-[#B42318]/40"
           >
             {error}
           </div>
@@ -208,7 +208,7 @@ export function KdsPage() {
                       />
                       <span>{col.title}</span>
                     </h2>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#051619] text-sm font-extrabold tabular-nums">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#EEF0F3] text-sm font-extrabold tabular-nums">
                       {list.length}
                     </span>
                   </div>

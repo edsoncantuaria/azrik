@@ -39,8 +39,8 @@ function HangingSign({ question, answer }: { question: string; answer: string })
   return (
     <button type="button" className="hanging-sign" aria-expanded={open} onClick={toggle}>
       <svg width="56" height="16" viewBox="0 0 56 16" fill="none" aria-hidden="true">
-        <path d="M8 16L28 2L48 16" stroke="#0B6166" strokeWidth="2" />
-        <circle cx="28" cy="3" r="2.5" fill="#06383B" />
+        <path d="M8 16L28 2L48 16" stroke="#722F37" strokeWidth="2" />
+        <circle cx="28" cy="3" r="2.5" fill="#722F37" />
       </svg>
       <span
         className={`hanging-sign__card ${flipping ? "is-flipping" : ""}`}
@@ -136,7 +136,7 @@ export function LandingPlansFaq() {
               <h2 className="font-display text-2xl sm:text-3xl text-white mb-1">
                 Pronto para montar seu cardápio digital?
               </h2>
-              <p className="text-sm text-[var(--teal-soft)]">
+              <p className="text-sm text-[var(--ink-muted)]">
                 Crie uma conta de teste ou fale comigo para implantar na sua casa.
               </p>
             </div>
