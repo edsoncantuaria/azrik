@@ -28,20 +28,24 @@ export function TablesPage() {
   const [tables, setTables] = useState<Table[]>([]);
   const [loading, setLoading] = useState(true);
   const [name, setName] = useState("");
-  const [error, setError] = useState<string | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Table | null>(null);
   const [accountTarget, setAccountTarget] = useState<Table | null>(null);
+  const [newTableOpen, setNewTableOpen] = useState(false);
+  const [menuTableId, setMenuTableId] = useState<number | null>(null);
 
   const load = useCallback(async () => {
     try {
       const data = await api<{ tables: Table[] }>("/api/tables");
       setTables(data.tables);
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Não foi possível carregar as mesas.");
+      show(err instanceof ApiError ? err.message : "Não foi possível carregar as mesas.", "error", {
+        label: "Tentar novamente",
+        run: () => void load(),
+      });
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [show]);
 
   useEffect(() => {
     void load();
@@ -49,14 +53,14 @@ export function TablesPage() {
 
   async function create(e: FormEvent) {
     e.preventDefault();
-    setError(null);
     try {
       await api("/api/tables", { method: "POST", body: JSON.stringify({ name }) });
       setName("");
+      setNewTableOpen(false);
       await load();
       show("Mesa criada.", "success");
     } catch (err) {
-      setError(err instanceof ApiError ? err.message : "Não foi possível criar a mesa.");
+      show(err instanceof ApiError ? err.message : "Não foi possível criar a mesa.", "error");
     }
   }
 
@@ -104,49 +108,23 @@ export function TablesPage() {
               <IconArrowRight size={16} />
             </a>
           )}
-          <Link className="btn btn--primary btn--sm" to="/painel/mesas/imprimir">
+          <Button size="sm" onClick={() => setNewTableOpen(true)}>
+            <IconPlus size={16} />
+            Nova mesa
+          </Button>
+          <Link className="btn btn--teal btn--sm" to="/painel/mesas/imprimir">
             <IconPrinter size={16} />
             Imprimir QRs
           </Link>
         </div>
       </header>
 
-      {error && (
-        <div
-          role="alert"
-          className="mb-4 p-4 rounded-2xl bg-[var(--guava-soft)] text-[var(--guava-deep)] font-bold text-sm"
-        >
-          {error}
-        </div>
-      )}
-
-      <div className="plate plate--accent p-5 mb-6">
-        <form onSubmit={create} className="flex flex-wrap items-end gap-3">
-          <div className="flex-1 min-w-[220px]">
-            <Field id="tableName" label="Nova mesa">
-              <Input
-                id="tableName"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="Ex.: Mesa 09"
-                required
-                maxLength={40}
-              />
-            </Field>
-          </div>
-          <Button type="submit">
-            <IconPlus size={18} />
-            Adicionar mesa
-          </Button>
-        </form>
-      </div>
-
       {loading ? (
         <CardSkeletonList count={3} />
       ) : tables.length === 0 ? (
         <EmptyState
           title="Nenhuma mesa cadastrada"
-          description="Crie a primeira mesa acima para gerar o QR do salão ou do balcão."
+          description="Crie a primeira mesa para gerar o QR do salão ou do balcão."
         />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -179,20 +157,52 @@ export function TablesPage() {
                 <Button variant="butter" size="sm" onClick={() => setAccountTarget(table)}>
                   Ver conta
                 </Button>
-                <a
-                  className="btn btn--teal btn--sm"
-                  href={table.url}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Abrir
-                </a>
-                <Button variant="ghost" size="sm" onClick={() => void regen(table)}>
-                  Novo código
-                </Button>
-                <Button variant="wavy-danger" size="sm" onClick={() => setDeleteTarget(table)}>
-                  Remover
-                </Button>
+                <span className="menu-wrap">
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    aria-haspopup="menu"
+                    aria-expanded={menuTableId === table.id}
+                    aria-label="Mais ações da mesa"
+                    onClick={() => setMenuTableId(menuTableId === table.id ? null : table.id)}
+                  >
+                    …
+                  </Button>
+                  {menuTableId === table.id && (
+                    <span className="menu-pop" role="menu">
+                      <a
+                        role="menuitem"
+                        href={table.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={() => setMenuTableId(null)}
+                      >
+                        Abrir
+                      </a>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => {
+                          setMenuTableId(null);
+                          void regen(table);
+                        }}
+                      >
+                        Novo código
+                      </button>
+                      <button
+                        type="button"
+                        role="menuitem"
+                        className="danger"
+                        onClick={() => {
+                          setMenuTableId(null);
+                          setDeleteTarget(table);
+                        }}
+                      >
+                        Remover
+                      </button>
+                    </span>
+                  )}
+                </span>
               </div>
             </article>
           ))}
@@ -219,6 +229,34 @@ export function TablesPage() {
           A mesa <strong className="text-[var(--ink)]">{deleteTarget?.name}</strong> será removida.
           O QR antigo deixará de funcionar.
         </p>
+      </Modal>
+      <Modal
+        open={newTableOpen}
+        title="Nova mesa"
+        onClose={() => setNewTableOpen(false)}
+        actions={
+          <>
+            <Button variant="ghost" onClick={() => setNewTableOpen(false)}>
+              Voltar
+            </Button>
+            <Button type="submit" form="nova-mesa">
+              Adicionar mesa
+            </Button>
+          </>
+        }
+      >
+        <form id="nova-mesa" onSubmit={create} className="grid gap-4">
+          <Field id="tableName" label="Nova mesa">
+            <Input
+              id="tableName"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Ex.: Mesa 09"
+              required
+              maxLength={40}
+            />
+          </Field>
+        </form>
       </Modal>
       <TableAccountModal
         tableId={accountTarget?.id ?? null}
