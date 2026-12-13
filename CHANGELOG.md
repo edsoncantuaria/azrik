@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+### Diferenciação visual: Parede de Azulejos & Passagem da Cozinha
+
+- **Tokens e tipografia:** paleta Azrik declarada em `tokens.css` (campo vinho `#7D152B`, teal-azulejo `#0B6166`, amarelo-feira `#FFD659`, papel `#FFF6E3`, tinta `#33101B`), escala tipográfica modular (ratio `1.25`) em `Fraunces Variable` + `Nunito` locais (`@fontsource-variable/fraunces`, `@fontsource/nunito`) e espaçamentos em múltiplos de `8px`.
+- **Ativos de marca e OG:** `favicon.svg`, `logo.svg`, `logo-dark.svg`, `og.svg`, `og.png`, `manifest.webmanifest` e metadados Open Graph alinhados ao motivo de azulejo.
+- **Landing interativa:** pôster sobre campo vinho com a **Passagem da Cozinha** clicável (comanda da Mesa 4 desliza entre Novo, Preparando, Pronto e Conta com balanço pendurado e carimbo animado), tempos do serviço com navegação por setas no `tablist` e prévia clicável, salão de mesas selecionável, conta sob toldo com sombra recalculando Pix/cartão e divisão inteira/metade/parcelada, planos sem preço inventado e FAQ em placas penduradas; trilho vertical no mobile `390` e tablet `768`.
+- **App logado, KDS e erros:** topbar em teal-azulejo com motivo discreto e filete amarelo-feira, trilho e cabeçalhos de estação na passagem de pedidos, comandas em papel com furo/picote e selo ícone+rótulo (`Novo`, `Preparando`, `Pronto`, `Atrasado`), KDS em teal noturno com comandas de papel e páginas de auth/erro sobre campo vinho — mantendo busca, filtros, menus, modais, combobox e toasts.
+- **Verificação e capturas:** `projeto.json` criado, E2E da landing ampliado (incluindo setas no `tablist`, passagem, salão, conta, popover e mobile `390`), 33/33 testes E2E + axe passando e capturas + `preview.gif` regenerados.
+
 ### Rebranding: Comandê → Azrik
 
 - **Nome de marca:** Comandê foi rebrandado para Azrik em toda a superfície (UI, landing, títulos, metadados/OG, manifest, READMEs, documentação).

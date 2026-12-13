@@ -1,0 +1,52 @@
+{
+  "nome": "Azrik",
+  "slug": "azrik",
+  "descricao": "Cardápio digital por QR, pedidos ao vivo na passagem da cozinha e fechamento da conta na mesa para operações pequenas de alimentação.",
+  "conceito": "A parede de azulejos da feira vira a passagem da cozinha: cada pedido é uma comanda pendurada no trilho que desliza do salão (QR/mesa) até a conta, sobre campo vinho chapado.",
+  "campo": {
+    "dominante": "#7D152B",
+    "rebaixo": "#5E0E20",
+    "faixa": "#07474B",
+    "salao": "#0B6166",
+    "papel": "#FFF6E3"
+  },
+  "paleta": {
+    "vinho": "#7D152B",
+    "vinhoFundo": "#5E0E20",
+    "vinhoTinta": "#4A0A19",
+    "tealAzulejo": "#0B6166",
+    "tealFundo": "#07474B",
+    "amareloFeira": "#FFD659",
+    "amareloTinta": "#7C4F00",
+    "papelComanda": "#FFF6E3",
+    "tinta": "#33101B",
+    "tintaSuave": "#623745"
+  },
+  "fontes": {
+    "display": "Fraunces Variable (@fontsource-variable/fraunces)",
+    "ui": "Nunito (@fontsource/nunito)",
+    "escalaModular": "ratio 1.25 (Major Third, base 16px)",
+    "ritmoEspacial": "múltiplos de 8px"
+  },
+  "forma": [
+    "azulejo de feira com rejunte e losango em SVG",
+    "pílulas orgânicas com raio assimétrico",
+    "comanda de papel com furo de presilha e picote serrilhado",
+    "toldo listrado vinho e amarelo com sombra projetada"
+  ],
+  "navegacao": {
+    "landing": "Faixa sticky de azulejos teal-fundo com os tempos do serviço (Cardápio QR, Cozinha, Mesas, Conta, Planos, Dúvidas) e acesso ao painel",
+    "app": "Topbar sticky em teal-azulejo com motivo de azulejos e filete amarelo-feira no desktop; barra inferior em teal-azulejo no mobile"
+  },
+  "layout": {
+    "desktop": "Pôster sobre campo vinho + passagem horizontal de 3 estações + tempos com tablist/prévia interativa + salão de mesas selecionável + conta sob toldo + planos/FAQ + fecho pôster",
+    "tablet768": "Passagem em trilho vertical sem sobreposição, seções em coluna única e menu drawer",
+    "mobile390": "Trilho vertical lateral na passagem com a comanda inteira visível na primeira tela, alvos >= 48px e zero overflow horizontal"
+  },
+  "anti_padrao": [
+    "hero 2 colunas com screenshot estático",
+    "grade de cards iguais",
+    "inbox 3 colunas ou lista+detalhe permanente como landing",
+    "kanban neutro genérico sem identidade no app logado"
+  ]
+}

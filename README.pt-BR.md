@@ -20,7 +20,7 @@ Cardápio digital por QR e pedidos ao vivo para lanchonete, padaria, food truck 
 > Demonstração local, sem gateway de pagamento online, sem delivery e sem integração com iFood. O Azrik organiza o pedido (mesa/balcão/retirada), o registro do recebimento no balcão (Pix/dinheiro/cartão, parcial ou parcelado, com recibo) e o acompanhamento; não cobra online nem emite nota fiscal.
 
 <div align="center">
-  <img src="./docs/assets/preview.gif" alt="Fluxo do Azrik: cliente monta o pedido pelo cardápio e a cozinha recebe ao vivo" width="760">
+  <img src="./docs/assets/preview.gif" alt="Passagem da cozinha do Azrik: comanda da Mesa 4 desliza entre Novo, Preparando, Pronto e Conta" width="760">
 </div>
 
 ## Links rápidos

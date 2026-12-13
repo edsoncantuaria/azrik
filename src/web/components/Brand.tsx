@@ -31,12 +31,7 @@ export function BrandMark({
         stroke={border}
         strokeWidth="3.5"
       />
-      <path
-        d="M32 14 50 32 32 50 14 32Z"
-        stroke={border}
-        strokeWidth="4"
-        strokeLinejoin="round"
-      />
+      <path d="M32 14 50 32 32 50 14 32Z" stroke={border} strokeWidth="4" strokeLinejoin="round" />
       <circle cx="32" cy="32" r="7.5" fill={center} stroke="#FFF6E3" strokeWidth="2.5" />
     </svg>
   );

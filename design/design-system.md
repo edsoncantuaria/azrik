@@ -1,41 +1,39 @@
-# Azrik — sistema visual ("Azulejo & Feira")
+# Azrik — sistema visual (Parede de Azulejos & Passagem da Cozinha)
 
-Conceito: **azulejo hidráulico, feira de bairro e balcão de padaria**, com tema escuro **"Azulejo da Noite"** dedicado à cozinha (KDS).
+Conceito: **a parede de azulejos da feira vira a passagem da cozinha** — cada pedido é uma comanda de papel com furo de presilha e picote que desliza do salão (QR/mesa) até a conta, sobre campo vinho chapado.
 
-## Paleta
+## Paleta declarada
 
-### Tema claro (Landing, Cardápio, Painel, Editor, Mesas, Relatórios, Auth)
+- **Campo vinho:** `#7D152B` (`--vinho`) · fundo da passagem `#5E0E20` (`--vinho-fundo`) · sombra/tinta `#4A0A19` (`--vinho-tinta`)
+- **Teal-azulejo:** `#0B6166` (`--teal-azulejo`) · faixa/topbar `#07474B` (`--teal-fundo`) · suave `#E4F2F2`
+- **Amarelo-feira:** `#FFD659` (`--amarelo`) · contraste sobre papel `#7C4F00` (`--amarelo-tinta`)
+- **Papel de comanda:** `#FFF6E3` (`--papel`) · fundo suave do painel `#FAF4E8` (`--bg-tile`) · borda `#E5D5B7`
+- **Tinta:** `#33101B` (`--tinta`) · apoio `#623745` (`--tinta-suave`)
 
-- **Base azulejo branco-gelo:** `#F1F8F7` (`--bg-tile`) e `#E2F1EF` (`--bg-tile-alt`)
-- **Superfície esmaltada:** `#FFFFFF` (`--surface`) com brilho interno sutil e sombra cerâmica leve (`--shadow-ceramic`)
-- **Marca (turquesa profundo):** `#0B6166` (`--teal`) · profundo `#06383B` (`--teal-deep`) · suave `#CDE8E6` (`--teal-soft`)
-- **Ação / CTA (laranja-tangerina):** `#FF7A1A` (`--tangerine`) · relevo `#B54700` (`--tangerine-deep`) com texto escuro `#072B2E` (contraste AA/AAA)
-- **Apoios pontuais:**
-  - Amarelo-manteiga: `#FFD659` (`--butter`) · relevo `#BA8B00` · suave `#FFF5D1`
-  - Rosa-goiaba: `#F05D78` (`--guava`) · escuro/perigo `#B02542` (`--guava-deep`, usado com texto branco para contraste AA/AAA) · suave `#FDE0E6`
-  - Verde-erva (selos vegetariano/vegano): `#166534` sobre `#DCFCE7`
-- **Texto:** `#072B2E` (`--ink`) e `#2B595D` (`--ink-muted`)
+Contraste WCAG AA validado em todos os pares (e automatizado via `axe-core` em 360/768/1440/1920):
 
-### Tema escuro — "Azulejo da Noite" (Cozinha KDS)
+- Papel `#FFF6E3` sobre vinho `#7D152B`: 9,7:1
+- Amarelo `#FFD659` sobre vinho `#7D152B`: 7,5:1
+- Tinta `#33101B` sobre amarelo `#FFD659`: 11,8:1
+- Papel `#FFF6E3` sobre teal `#0B6166`: 6,7:1
 
-- **Fundo petróleo:** `#071E22` (`--night-bg`) com padrão de azulejo noturno em baixo contraste (`/tiles/tile-noite.svg`)
-- **Superfícies:** `#0D2D33` (`--night-surface`) · `#123B42` (`--night-surface-2`) · borda `#1E5962`
-- **Texto:** `#F2FAF9` (`--night-ink`) · `#9DC8CC` (`--night-muted`)
-- **Urgências (cor + ícone distinto + transição suave):**
-  - No tempo: `#46E0D0` + relógio
-  - Atenção: `#FFD659` + chama
-  - Atrasado: `#FF7A92` + alerta
+## Tipografia e ritmo espacial (self-hosted via npm)
 
-## Tipografia (self-hosted via npm, `font-display: swap`)
+- **Display:** `Fraunces Variable` (`@fontsource-variable/fraunces`, pesos 300–900 + itálico) para títulos, números de mesa/pedido e preços.
+- **UI e corpo:** `Nunito` (`@fontsource/nunito`, pesos 400–900) com `tabular-nums` em valores, horários e contadores.
+- **Escala modular:** ratio `1.25` (Major Third, base `16px`) declarada em `src/web/styles/tokens.css` (`--step--1` a `--step-6` e `--step-hero`).
+- **Espaçamento:** ritmo em múltiplos de `8px` (`--sp-1: 8px` até `--sp-12: 96px`).
 
-- **Títulos e preços:** `Fraunces Variable` (`@fontsource-variable/fraunces`, subsets `latin` + `latin-ext`, `SOFT: 100`, `WONK: 1`, pesos 800–900), com `R$` menor e elevado (`PriceTag`).
-- **Corpo e interface:** `Nunito` (`@fontsource/nunito`, subsets `latin` + `latin-ext`, pesos 500, 600, 700, 800) com `tabular-nums` em preços, relógio e contadores.
+## Forma, movimento e superfícies
 
-## Componentes e padrões
+- **Motivo de azulejo:** grade de rejunte + losango concêntrico em SVG inline (`--azulejo-claro`, `--rejunte-claro`, `--rejunte-papel`), marca de azulejo em `favicon.svg`, `logo.svg`, `logo-dark.svg` e `og.svg`.
+- **Comanda de papel:** furo de presilha no topo, borda serrilhada (picote) na base e selo de estado sempre com **ícone + rótulo** (`● Novo`, `▲ Preparando`, `✓ Pronto`, `⚠ Atrasado`, `◆ Conta`).
+- **Toldo de feira:** listras vinho/amarelo com aba recortada e sombra projetada na seção de conta.
+- **Animação-assinatura:** apenas `transform`/`opacity` com easing mecânico (`cubic-bezier(0.22, 1, 0.36, 1)`), balanço pendurado no gancho ao avançar a comanda e assentamento do carimbo com rotação+escala; desligada integralmente sob `prefers-reduced-motion: reduce`.
 
-- **Logo:** monograma `C` em arco de azulejo com ponto tangerina (`logo.svg`, `logo-dark.svg`, `favicon.svg`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `og.png`).
-- **Padrões SVG locais:** `/tiles/tile-estrela.svg` (faixas e separadores de categoria), `/tiles/tile-arco.svg` (fundo sutil do hero e auth), `/tiles/tile-noite.svg` (cozinha KDS).
-- **Superfícies esmaltadas sem contorno repetitivo:** cartões de conteúdo usam `.plate` (sombra cerâmica suave, sem borda pesada). Contorno escuro (`2.5px`) + sombra chapada (`.plate--accent`) fica restrito a 1–2 destaques por tela (palco do balcão e plano "Sob medida" na landing, sacola no cardápio, caixa "Nova categoria" no editor, "Nova mesa" em mesas).
-- **Botões com relevo 4px:** `.btn` afunda no `:active` (`translateY` + redução de sombra); terciário como sublinhado ondulado (`.btn--wavy`); spinner próprio no estado `loading`.
-- **Barra de balcão (`RailNav`):** fixa à esquerda no desktop (`116px`) e na base no mobile (`< 900px`), presente no painel e em versão noturna no KDS.
-- **Acessibilidade e movimento:** contraste WCAG AA (axe com `color-contrast` ativo em 360/768/1440/1920), foco visível com anel tangerina de 3px, alvos >= 44px, `aria-live` em mudanças de sacola e pedidos, e desligamento total de movimento com `prefers-reduced-motion: reduce`.
+## Aplicação nas telas
+
+- **Landing (`/`):** pôster sobre campo vinho + passagem interativa da cozinha (trilho horizontal em desktop e vertical em `<= 860px` com comanda inteira na primeira tela), tempos do serviço com navegação por setas no `tablist` e prévia clicável, salão de mesas selecionável, conta sob toldo recalculando Pix/cartão e inteira/metade/parcelada, planos claros e FAQ em placas penduradas.
+- **Painel logado (`/painel`):** topbar sticky em teal-azulejo com filete amarelo-feira, trilho superior da passagem sobre as 3 estações (`Novos` vinho, `Preparando` teal, `Prontos` amarelo), cards de pedido em papel de comanda com picote e selo ícone+rótulo, preservando busca, filtros, menus, modais e toasts com desfazer.
+- **Cozinha (`/cozinha`):** fundo teal-azulejo noturno, relógio vinho/amarelo, comandas em papel com urgência ícone+rótulo (`No tempo` teal, `Atenção` amarelo, `Atrasado` vinho).
+- **Autenticação e erros (`/entrar`, `/criar-conta`, `/404`):** parede de azulejos vinho com cartão em papel de comanda.

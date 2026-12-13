@@ -20,12 +20,12 @@ QR menu and live orders for small restaurants, cafés and food trucks. Customers
 > Local-first demo. No online payment gateway, no delivery, no iFood integration. Azrik organizes orders (table/counter/pickup), records payments received at the counter (Pix/cash/card, partial or installment plans, with receipt) and live status — it does not charge online or issue invoices.
 
 <div align="center">
-  <img src="./docs/assets/preview.gif" alt="Azrik flow: customer places an order from the phone and the kitchen receives it live" width="760">
+  <img src="./docs/assets/preview.gif" alt="Azrik kitchen pass flow: Mesa 4 order ticket slides across New, Preparing, Ready and Bill stations" width="760">
 </div>
 
 ## What it is
 
-Azrik is a single-process Node.js web app for small food businesses. The owner manages the menu and tables (QR codes), customers order from their phone, and the kitchen/counter panel receives orders live over WebSocket. The UI is in Brazilian Portuguese (PT-BR). The orders board opens clean: one primary action, search and chips, secondary actions in menus, empty columns collapsed and waiting time that turns red.
+Azrik is a single-process Node.js web app for small food businesses. The owner manages the menu and tables (QR codes), customers order from their phone, and the kitchen/counter panel receives orders live over WebSocket. The UI is in Brazilian Portuguese (PT-BR) with the Azrik tile-wall and kitchen-pass visual identity (wine field `#7D152B`, tile teal `#0B6166`, fair yellow `#FFD659`, ticket paper `#FFF6E3`, Fraunces + Nunito). The orders board opens clean: one primary action, search and chips, station pass rail, paper order tickets with icon+label status stamps, secondary actions in menus, empty columns collapsed and waiting time that turns wine red when late.
 
 ## What it is not
 
