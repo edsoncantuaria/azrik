@@ -174,7 +174,7 @@ test("fluxo de autenticação e onboarding básico", async ({ browser }) => {
   await runAxe(page, "onboarding");
 
   await page.getByLabel("Nome da casa").fill("Casa Teste");
-  await page.getByRole("button", { name: "Abrir meu painel" }).click();
+  await page.getByRole("button", { name: "Abrir painel" }).click();
   await page.waitForURL(/\/painel/);
   await expect(page.getByRole("heading", { name: "Pedidos" })).toBeVisible();
 

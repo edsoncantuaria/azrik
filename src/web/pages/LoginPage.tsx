@@ -73,7 +73,7 @@ export function LoginPage() {
               to="/esqueci-senha"
               className="text-sm font-extrabold text-[var(--teal)] underline"
             >
-              Esqueci a senha
+              Recuperar senha
             </Link>
           </div>
           <Input

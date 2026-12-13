@@ -83,7 +83,7 @@ export function AccountSecuritySection() {
           Isso remove sua conta, estabelecimento, cardápio e pedidos. Não há como desfazer.
         </p>
         <Button variant="danger" onClick={() => setDeleteOpen(true)}>
-          Apagar minha conta
+          Apagar conta
         </Button>
       </div>
 

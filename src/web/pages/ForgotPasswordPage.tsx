@@ -27,7 +27,7 @@ export function ForgotPasswordPage() {
 
   return (
     <AuthShell
-      title="Esqueci a senha"
+      title="Recuperar senha"
       subtitle="Informe seu e-mail. Se ele estiver cadastrado, enviaremos um link para criar uma nova senha."
       footer={
         <p>
