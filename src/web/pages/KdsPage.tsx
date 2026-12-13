@@ -132,7 +132,7 @@ export function KdsPage() {
       <main id="conteudo" className="kds-main">
         <header className="kds-topbar">
           <div>
-            <h1 className="font-display text-2xl sm:text-3xl text-white m-0">Cozinha</h1>
+            <h1 className="font-display text-[17px] font-semibold text-[var(--night-ink)] m-0">Cozinha</h1>
             <p className="text-xs font-bold text-[var(--night-muted)] mt-1 tabular-nums">
               {establishment?.name ?? "Azrik"} ·{" "}
               {ORDER_COLUMNS.map(
@@ -171,9 +171,16 @@ export function KdsPage() {
         {error && (
           <div
             role="alert"
-            className="mb-4 p-4 rounded-2xl bg-[#722F37] text-[#B42318] font-bold text-sm border border-[#B42318]/40"
+            className="mb-4 p-4 rounded-2xl bg-[#FDECEA] text-[#7A1F1A] font-bold text-sm border border-[#E8AFA9] flex flex-wrap items-center justify-between gap-3"
           >
-            {error}
+            <span>{error}</span>
+            <button
+              type="button"
+              className="shrink-0 font-bold underline underline-offset-2"
+              onClick={() => void load()}
+            >
+              Tentar novamente
+            </button>
           </div>
         )}
 
