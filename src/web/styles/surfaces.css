@@ -375,6 +375,9 @@
   display: block;
   min-width: 0;
 }
+.pop-chev {
+  flex: none;
+}
 .pop-btn {
   display: flex;
   align-items: center;
