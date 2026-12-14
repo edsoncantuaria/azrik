@@ -20,6 +20,7 @@ export interface AppConfig {
   seed: boolean;
   uploadDir: string;
   timezone: string;
+  nutritionProvider: string;
 }
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
@@ -59,5 +60,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
         ? path.resolve(env.COMANDE_UPLOAD_DIR)
         : path.resolve(root, "data", "uploads"),
     timezone: env.AZRIK_TIMEZONE ?? env.COMANDE_TIMEZONE ?? "America/Sao_Paulo",
+    nutritionProvider: env.AZRIK_NUTRITION_PROVIDER ?? "local",
   };
 }
