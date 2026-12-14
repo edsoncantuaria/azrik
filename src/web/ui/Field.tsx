@@ -10,6 +10,21 @@ import {
   type SelectHTMLAttributes,
   type TextareaHTMLAttributes,
 } from "react";
+import { MorphIcon } from "morphicons/react";
+
+/** Chevron de estado (fechado/aberto) com morph de mola; respeita reduced-motion do sistema. */
+export function StateChevron({ open }: { open: boolean }) {
+  return (
+    <MorphIcon
+      className="pop-chev"
+      icon={open ? "M6 15l6-6 6 6" : "M6 9l6 6 6-6"}
+      size={14}
+      strokeWidth={2.2}
+      reducedMotion="user"
+      aria-hidden="true"
+    />
+  );
+}
 
 interface FieldProps {
   id: string;
@@ -162,7 +177,7 @@ function DateInput({ className = "", value, onChange, id, required, ...rest }: I
         }}
       >
         <span className={parsed ? undefined : "pop-placeholder"}>{label}</span>
-        <span aria-hidden="true">▾</span>
+        <StateChevron open={open} />
       </button>
       {open && (
         <span
@@ -354,7 +369,7 @@ export function Select({
         }}
       >
         <span>{selected?.label ?? ""}</span>
-        <span aria-hidden="true">▾</span>
+        <StateChevron open={open} />
       </button>
       {open && (
         <span role="listbox" className="sel-pop">

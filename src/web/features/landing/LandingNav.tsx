@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { BrandMark } from "../../components/Brand";
-import { IconClose, IconMenu } from "../../ui/Icons";
+import { MorphIcon } from "morphicons/react";
 
 const NAV_LINKS = [
   { href: "#tempos", label: "Cardápio QR" },
@@ -54,7 +54,13 @@ export function LandingNav() {
             aria-label={menuOpen ? "Fechar menu" : "Abrir menu"}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {menuOpen ? <IconClose size={20} /> : <IconMenu size={20} />}
+            <MorphIcon
+              icon={menuOpen ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"}
+              size={20}
+              strokeWidth={2.2}
+              reducedMotion="user"
+              aria-hidden="true"
+            />
           </button>
         </div>
       </div>
