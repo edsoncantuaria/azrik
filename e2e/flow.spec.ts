@@ -70,7 +70,7 @@ test("fluxo completo: cliente pede pelo QR, cozinha recebe ao vivo e status cheg
   const kdsPage = await ownerContext.newPage();
   await kdsPage.setViewportSize({ width: 1920, height: 1080 });
   await kdsPage.goto("/cozinha");
-  await expect(kdsPage.getByText("Cozinha", { exact: true })).toBeVisible();
+  await expect(kdsPage.getByRole("heading", { name: "Cozinha" })).toBeVisible();
   await expect(kdsPage.getByText("Ao vivo")).toBeVisible({ timeout: 15_000 });
   await saveShot(kdsPage, "kds-1920.png");
   await expectNoHorizontalOverflow(kdsPage);
