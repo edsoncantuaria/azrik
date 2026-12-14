@@ -119,6 +119,35 @@ export function TablesPage() {
         </div>
       </header>
 
+      {!loading && establishment && (
+        <article className="plate plate--accent p-5 mb-4 flex flex-wrap items-center gap-5">
+          <img
+            src="/api/establishment/qr.svg"
+            alt="QR da casa para retirada"
+            width={132}
+            height={132}
+            className="w-[132px] h-[132px] rounded-2xl border border-[var(--border-soft)]"
+          />
+          <div className="min-w-[220px] flex-1">
+            <span className="pill-kicker pill-kicker--teal">Retirada</span>
+            <h2 className="font-display text-2xl text-[var(--ink)] mt-2">QR da casa</h2>
+            <p className="text-sm text-[var(--ink-muted)] mt-1">
+              Para balcão, vitrine e redes sociais: o pedido entra como retirada, com nome na
+              comanda.
+            </p>
+            <a
+              className="btn btn--teal btn--sm mt-3"
+              href={`/c/${encodeURIComponent(establishment.slug)}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Abrir cardápio de retirada
+              <IconArrowRight size={16} />
+            </a>
+          </div>
+        </article>
+      )}
+
       {loading ? (
         <CardSkeletonList count={3} />
       ) : tables.length === 0 ? (

@@ -75,7 +75,7 @@ export function PublicMenuPage() {
 
   const cartCount = cart.reduce((s, i) => s + i.quantity, 0);
   const cartTotal = cart.reduce((s, i) => s + i.lineTotalCents, 0);
-  const canOrder = Boolean(data?.table && data.establishment.isOpen);
+  const canOrder = Boolean(data?.establishment.isOpen);
 
   function triggerFlash() {
     if (reduced) return;
@@ -169,7 +169,7 @@ export function PublicMenuPage() {
                   Você está na <strong className="text-white">{table.name}</strong>
                 </span>
               ) : (
-                <span>Cardápio para consulta.</span>
+                <span>Pedido para retirada no balcão.</span>
               )}
             </p>
           </div>
@@ -239,8 +239,9 @@ export function PublicMenuPage() {
           }}
         />
       )}
-      {checkoutOpen && table && (
+      {checkoutOpen && (
         <CheckoutSheet
+          requireName={!table}
           cart={cart}
           total={cartTotal}
           onClose={() => setCheckoutOpen(false)}
@@ -255,10 +256,13 @@ export function PublicMenuPage() {
                 selectedOptionIds: i.selectedOptionIds,
               })),
             };
-            const res = await api<{ order: { publicToken: string } }>(
-              `/api/public/c/${encodeURIComponent(slug)}/m/${encodeURIComponent(code!)}/orders`,
-              { method: "POST", body: JSON.stringify(payload) },
-            );
+            const endpoint = code
+              ? `/api/public/c/${encodeURIComponent(slug)}/m/${encodeURIComponent(code)}/orders`
+              : `/api/public/c/${encodeURIComponent(slug)}/orders`;
+            const res = await api<{ order: { publicToken: string } }>(endpoint, {
+              method: "POST",
+              body: JSON.stringify(payload),
+            });
             setCart([]);
             setCheckoutOpen(false);
             navigate(

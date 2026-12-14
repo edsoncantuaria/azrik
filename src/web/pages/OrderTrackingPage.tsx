@@ -39,7 +39,7 @@ interface Order {
 
 interface Payload {
   order: Order;
-  establishment: { name: string; slug: string } | null;
+  establishment: { name: string; slug: string; whatsapp?: string | null } | null;
 }
 
 const STEPS: Array<{ status: OrderStatus; label: string; hint: string }> = [
@@ -108,6 +108,17 @@ export function OrderTrackingPage() {
   }
 
   const { order, establishment } = data;
+  const whatsappDigits = (establishment?.whatsapp ?? "").replace(/\D/g, "");
+  const whatsappUrl =
+    whatsappDigits.length >= 10
+      ? `https://wa.me/${whatsappDigits}?text=${encodeURIComponent(
+          [
+            `Pedido ${formatDailyNumber(order.dailyNumber)} — ${establishment?.name ?? "Azrik"}`,
+            ...order.items.map((i) => `${i.quantity}x ${i.name}`),
+            `Total: ${formatBRL(order.totalCents)}`,
+          ].join("\n"),
+        )}`
+      : null;
   const currentIdx = Math.max(
     0,
     STEPS.findIndex((s) => s.status === order.status),
@@ -253,6 +264,16 @@ export function OrderTrackingPage() {
             <span className="font-bold text-[var(--ink-muted)]">Total</span>
             <PriceTag cents={order.totalCents} className="text-2xl" />
           </div>
+          {whatsappUrl && !canceled && (
+            <a
+              className="btn btn--teal btn--full mt-4"
+              href={whatsappUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Enviar resumo no WhatsApp
+            </a>
+          )}
           {!canceled && (
             <div className="mt-3 pt-3 border-t border-dashed border-[var(--border-soft)] flex flex-wrap items-center justify-between gap-2 text-sm">
               {(() => {

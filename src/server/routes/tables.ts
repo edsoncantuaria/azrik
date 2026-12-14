@@ -184,7 +184,19 @@ export function registerTableRoutes(app: FastifyInstance): void {
     const svg = await QRCode.toString(url, {
       type: "svg",
       margin: 1,
-      color: { dark: "#1F1713", light: "#FAF6F0" },
+      color: { dark: "#33101B", light: "#FFF6E3" },
+    });
+    return reply.type("image/svg+xml").send(svg);
+  });
+
+  // QR da casa: cardápio geral, pedido para retirada no balcão.
+  app.get("/api/establishment/qr.svg", async (req, reply) => {
+    const { est } = requireEstablishment(db, req);
+    const url = `${app.deps.config.baseUrl}/c/${encodeURIComponent(String(est.slug))}`;
+    const svg = await QRCode.toString(url, {
+      type: "svg",
+      margin: 1,
+      color: { dark: "#33101B", light: "#FFF6E3" },
     });
     return reply.type("image/svg+xml").send(svg);
   });

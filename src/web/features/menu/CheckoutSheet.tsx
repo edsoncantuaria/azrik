@@ -9,11 +9,13 @@ import { IconArrowRight, IconClose } from "../../ui/Icons";
 export function CheckoutSheet({
   cart,
   total,
+  requireName = false,
   onClose,
   onSubmit,
 }: {
   cart: CartItem[];
   total: number;
+  requireName?: boolean;
   onClose: () => void;
   onSubmit: (name: string, note: string) => Promise<void>;
 }) {
@@ -23,6 +25,10 @@ export function CheckoutSheet({
   const [error, setError] = useState<string | null>(null);
 
   async function submit() {
+    if (requireName && !name.trim()) {
+      setError("Informe o nome para retirada no balcão.");
+      return;
+    }
     setError(null);
     setLoading(true);
     try {
@@ -64,7 +70,10 @@ export function CheckoutSheet({
             </div>
           )}
 
-          <Field id="customerName" label="Seu nome (opcional)">
+          <Field
+            id="customerName"
+            label={requireName ? "Nome para retirada" : "Seu nome (opcional)"}
+          >
             <Input
               id="customerName"
               maxLength={80}

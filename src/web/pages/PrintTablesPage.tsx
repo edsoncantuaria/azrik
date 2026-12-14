@@ -56,6 +56,23 @@ export function PrintTablesPage() {
         </div>
 
         <div className="print-grid grid gap-5 sm:grid-cols-2">
+          <article className="print-card p-5 rounded-2xl border-2 border-[var(--teal-deep)] bg-white flex flex-col sm:flex-row items-center gap-4">
+            <img
+              src="/api/establishment/qr.svg"
+              alt="QR da casa para retirada"
+              width={140}
+              height={140}
+              className="w-[140px] h-[140px] shrink-0"
+            />
+            <div className="text-center sm:text-left min-w-0">
+              <p className="text-xs font-extrabold text-[var(--teal)]">Azrik</p>
+              <p className="font-display text-3xl font-black text-[var(--ink)] my-1">Retirada</p>
+              <p className="text-sm text-[var(--ink)]">
+                Aponte a câmera, monte o pedido e retire no balcão pelo nome.
+              </p>
+            </div>
+          </article>
+
           {tables.map((table) => (
             <article
               key={table.id}
