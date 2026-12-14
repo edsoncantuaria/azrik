@@ -15,7 +15,7 @@ test("KDS: acessibilidade e sem overflow em 1920/1440/768/360", async ({ browser
     const page = await context.newPage();
     await loginAsDemo(page);
     await page.goto("/cozinha");
-    await expect(page.getByText("Cozinha", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Cozinha" })).toBeVisible();
     await expect(page.getByText("Ao vivo")).toBeVisible({ timeout: 15_000 });
     await expectNoHorizontalOverflow(page);
     await runAxe(page, `kds ${vp.name}`);
@@ -160,6 +160,67 @@ test("KDS: queda do WebSocket mostra Reconectando e re-sincroniza ao voltar", as
   );
   expect(orderRes.ok()).toBeTruthy();
   await expect(page.getByText("Mesa 04")).toBeVisible({ timeout: 15_000 });
+
+  await context.close();
+});
+
+test("KDS: vista do salão e avanço por teclado", async ({ browser, baseURL }) => {
+  test.setTimeout(90_000);
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    locale: "pt-BR",
+  });
+  const page = await context.newPage();
+  await loginAsDemo(page);
+  await page.goto("/cozinha");
+  await expect(page.getByText("Ao vivo")).toBeVisible({ timeout: 15_000 });
+
+  // vista do salão: só pedidos prontos, número grande
+  await page.getByRole("button", { name: "Salão", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Pronto para retirar" })).toBeVisible();
+  await expectNoHorizontalOverflow(page);
+  await runAxe(page, "kds salao 1440");
+  await page.keyboard.press("s");
+  await expect(page.getByRole("heading", { name: "Cozinha" })).toBeVisible();
+
+  // cria pedido e avança com a tecla mostrada na comanda
+  const tablesRes = await context.request.get(`${baseURL}/api/tables`);
+  const tables = (await tablesRes.json()).tables as Array<{ code: string; name: string }>;
+  const mesa = tables.find((t) => t.name === "Mesa 05") ?? tables[4] ?? tables[0]!;
+  const menuRes = await context.request.get(
+    `${baseURL}/api/public/c/cantina-do-largo/m/${mesa.code}`,
+  );
+  const menu = (await menuRes.json()) as {
+    categories: Array<{
+      items: Array<{
+        id: number;
+        available: boolean;
+        optionGroups: Array<{ options: Array<{ id: number }> }>;
+      }>;
+    }>;
+  };
+  const item = menu.categories.flatMap((c) => c.items).find((i) => i.available)!;
+  const optionIds = item.optionGroups.flatMap((g) => (g.options.length ? [g.options[0]!.id] : []));
+  const orderRes = await context.request.post(
+    `${baseURL}/api/public/c/cantina-do-largo/m/${mesa.code}/orders`,
+    {
+      data: {
+        customerName: "Teclado",
+        items: [{ menuItemId: item.id, quantity: 1, selectedOptionIds: optionIds }],
+      },
+    },
+  );
+  expect(orderRes.ok()).toBeTruthy();
+
+  const card = page.locator("article").filter({ hasText: "Teclado" }).first();
+  await expect(card).toBeVisible({ timeout: 15_000 });
+  await expect(card.getByRole("button", { name: /Começar preparo/ })).toBeVisible();
+  const key = (await card.locator("kbd").first().innerText()).trim();
+  expect(key).toMatch(/^[1-9]$/);
+  await page.keyboard.press(key);
+  await expect(card.getByRole("button", { name: /Marcar pronto/ })).toBeVisible({
+    timeout: 15_000,
+  });
 
   await context.close();
 });
