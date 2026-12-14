@@ -87,6 +87,8 @@ curl -s http://127.0.0.1:3000/api/health
 | -------------------------------------------------------------------- | ------------------------------------------ |
 | Cardápio público por QR da mesa (com código secreto)                 | `/c/:slug/m/:codigo`                       |
 | Pedido do cliente no celular (mesa)                                  | cardápio público → carrinho → enviar       |
+| QR da casa com pedido de retirada (nome na comanda)                  | `/c/:slug` e `/painel/mesas` → QR da casa  |
+| Resumo do pedido no WhatsApp da casa                                 | acompanhamento → Enviar resumo             |
 | Acompanhamento do pedido em tempo real                               | `/c/:slug/pedido/:token`                   |
 | Painel de pedidos ao vivo                                            | `/painel/pedidos`                          |
 | Tela de cozinha (KDS), modo escuro, urgência por tempo               | `/cozinha`                                 |
@@ -229,7 +231,7 @@ O Azrik guarda o mínimo para operar: conta do dono, cardápio e pedidos. O nome
 
 ## Roteiro
 
-- [x] Cardápio por QR da mesa com código secreto
+- [x] Cardápio por QR da mesa com código secreto e QR da casa para retirada
 - [x] Pedido do cliente, painel e cozinha ao vivo (WebSocket)
 - [x] Editor de cardápio, mesas/QR, relatórios/CSV
 - [x] Conta do dono com recuperação de senha por e-mail

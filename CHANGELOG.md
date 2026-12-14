@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Cardápio digital por QR: retirada e WhatsApp
+
+- **QR da casa:** cardápio geral (`/c/:slug`) aceita pedido de retirada no balcão com nome obrigatório na comanda, além do QR de mesa com código secreto; QR da casa aparece em Mesas e na folha de impressão.
+- **Resumo no WhatsApp:** acompanhamento do pedido oferece envio do resumo (número, itens e total) para o WhatsApp cadastrado da casa, via link `wa.me`.
+
 ### Diferenciação visual: Parede de Azulejos & Passagem da Cozinha
 
 - **Tokens e tipografia:** paleta Azrik declarada em `tokens.css` (campo vinho `#7D152B`, teal-azulejo `#0B6166`, amarelo-feira `#FFD659`, papel `#FFF6E3`, tinta `#33101B`), escala tipográfica modular (ratio `1.25`) em `Fraunces Variable` + `Nunito` locais (`@fontsource-variable/fraunces`, `@fontsource/nunito`) e espaçamentos em múltiplos de `8px`.
