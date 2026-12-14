@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Reservas com lista de espera no WhatsApp
+
+- **Reserva pública e painel:** capacidade de lugares por horário sem overbooking, lista de espera por ordem de chegada com promoção automática ao cancelar, marcação de sentada e lembrete.
+- **WhatsApp honesto:** confirmação, espera, vaga liberada, lembrete e cancelamento geram a mensagem e ficam registrados como `simulada` (link `wa.me` pronto); simulador de atendimento com o formato do webhook e fluxo n8n exportado (`examples/reservas-n8n.json`, `docs/reservas-whatsapp.md`).
+
 ### Diferenciação visual: Parede de Azulejos & Passagem da Cozinha
 
 - **Tokens e tipografia:** paleta Azrik declarada em `tokens.css` (campo vinho `#7D152B`, teal-azulejo `#0B6166`, amarelo-feira `#FFD659`, papel `#FFF6E3`, tinta `#33101B`), escala tipográfica modular (ratio `1.25`) em `Fraunces Variable` + `Nunito` locais (`@fontsource-variable/fraunces`, `@fontsource/nunito`) e espaçamentos em múltiplos de `8px`.
