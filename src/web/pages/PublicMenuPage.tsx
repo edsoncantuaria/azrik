@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { BrandMark } from "../components/Brand";
 import { BagPanel } from "../features/menu/BagPanel";
 import { CartSheet } from "../features/menu/CartSheet";
@@ -172,6 +172,23 @@ export function PublicMenuPage() {
                 <span>Cardápio para consulta.</span>
               )}
             </p>
+            <Link
+              className="menu-hero__calories"
+              to={`/c/${encodeURIComponent(slug)}/reservar`}
+              style={{
+                display: "inline-block",
+                marginTop: 10,
+                padding: "8px 16px",
+                borderRadius: 999,
+                background: "var(--amarelo)",
+                color: "var(--tinta)",
+                fontWeight: 900,
+                fontSize: "0.875rem",
+                textDecoration: "none",
+              }}
+            >
+              Reservar mesa
+            </Link>
           </div>
         </div>
       </header>

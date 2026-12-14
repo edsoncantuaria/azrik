@@ -1,12 +1,21 @@
 import { NavLink } from "react-router-dom";
 import { BrandMark } from "../components/Brand";
-import { IconBook, IconChart, IconFlame, IconQr, IconReceipt, IconSettings } from "./Icons";
+import {
+  IconBook,
+  IconCalendar,
+  IconChart,
+  IconFlame,
+  IconQr,
+  IconReceipt,
+  IconSettings,
+} from "./Icons";
 
 const ITEMS = [
   { to: "/painel", label: "Pedidos", end: true, icon: IconReceipt },
   { to: "/painel/cardapio", label: "Cardápio", end: false, icon: IconBook },
   { to: "/cozinha", label: "KDS", end: false, icon: IconFlame },
   { to: "/painel/mesas", label: "Mesas e QR", end: false, icon: IconQr },
+  { to: "/painel/reservas", label: "Reservas", end: false, icon: IconCalendar },
   { to: "/painel/relatorios", label: "Relatórios", end: false, icon: IconChart },
   { to: "/painel/configuracoes", label: "Configurações", end: false, icon: IconSettings },
 ] as const;

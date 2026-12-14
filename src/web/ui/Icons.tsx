@@ -198,3 +198,12 @@ export function IconPrinter(p: IconProps) {
     </Svg>
   );
 }
+
+export function IconCalendar(p: IconProps) {
+  return (
+    <Svg {...p}>
+      <rect x="4" y="6" width="16" height="14" rx="3" />
+      <path d="M4 11h16M8 3v4M16 3v4" />
+    </Svg>
+  );
+}
