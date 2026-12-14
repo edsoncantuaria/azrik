@@ -174,6 +174,24 @@ export function PublicMenuPage() {
             </p>
             <Link className="menu-hero__calories" to="/calorias">
               Estimar calorias do prato
+            </Link>{" "}
+            <Link
+              className="menu-hero__calories"
+              to={`/c/${encodeURIComponent(slug)}/reservar`}
+              style={{
+                display: "inline-block",
+                marginTop: 10,
+                marginLeft: 8,
+                padding: "8px 16px",
+                borderRadius: 999,
+                background: "var(--amarelo)",
+                color: "var(--tinta)",
+                fontWeight: 900,
+                fontSize: "0.875rem",
+                textDecoration: "none",
+              }}
+            >
+              Reservar mesa
             </Link>
           </div>
         </div>

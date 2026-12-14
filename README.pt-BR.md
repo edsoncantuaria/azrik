@@ -101,6 +101,7 @@ curl -s http://127.0.0.1:3000/api/health
 | Relatório por período (recebido, a receber, parcelas a vencer) e CSV | `/painel/relatorios`                       |
 | Conta do dono (cadastro, login, recuperação de senha, apagar conta)  | `/criar-conta`, `/entrar`                  |
 | Calorias do prato (foto no aparelho, estimativa local, histórico)    | `/calorias`                                |
+| Reservas com lista de espera e avisos de WhatsApp (simulados)        | `/c/:slug/reservar`, `/painel/reservas`    |
 
 ## O que o Azrik valida
 

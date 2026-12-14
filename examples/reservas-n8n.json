@@ -1,0 +1,58 @@
+{
+  "name": "Azrik — reservas WhatsApp (simulador)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "azrik-whatsapp",
+        "responseMode": "lastNode"
+      },
+      "id": "webhook-whatsapp",
+      "name": "Webhook WhatsApp",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.AZRIK_BASE_URL }}/api/public/c/{{ $env.AZRIK_SLUG }}/whatsapp/simulate",
+        "sendBody": true,
+        "contentType": "json",
+        "bodyParameters": {
+          "parameters": [
+            { "name": "from", "value": "={{ $json.body.from }}" },
+            { "name": "text", "value": "={{ $json.body.text }}" }
+          ]
+        }
+      },
+      "id": "classifica-e-responde",
+      "name": "Classifica e responde (Azrik)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify({ intent: $json.intent, reply: $json.reply, simulated: $json.whatsappSimulated }) }}"
+      },
+      "id": "responde-webhook",
+      "name": "Responde webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [720, 300]
+    }
+  ],
+  "connections": {
+    "Webhook WhatsApp": {
+      "main": [[{ "node": "Classifica e responde (Azrik)", "type": "main", "index": 0 }]]
+    },
+    "Classifica e responde (Azrik)": {
+      "main": [[{ "node": "Responde webhook", "type": "main", "index": 0 }]]
+    }
+  },
+  "meta": {
+    "note": "Importar no n8n e definir AZRIK_BASE_URL e AZRIK_SLUG. Sem credencial da Cloud API, a resposta é gerada e registrada como simulada pelo Azrik; nenhum envio real acontece."
+  }
+}

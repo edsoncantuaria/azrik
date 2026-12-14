@@ -18,6 +18,8 @@ import { KdsPage } from "./pages/KdsPage";
 import { PublicMenuPage } from "./pages/PublicMenuPage";
 import { OrderTrackingPage } from "./pages/OrderTrackingPage";
 import { CaloriesPage } from "./pages/CaloriesPage";
+import { PublicReservePage } from "./pages/PublicReservePage";
+import { ReservationsPage } from "./pages/ReservationsPage";
 import { NotFoundPage, ForbiddenPage, RateLimitPage, ServerErrorPage } from "./pages/ErrorPages";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
@@ -54,6 +56,7 @@ export function App() {
             <Route index element={<OrdersPage />} />
             <Route path="cardapio" element={<MenuEditorPage />} />
             <Route path="mesas" element={<TablesPage />} />
+            <Route path="reservas" element={<ReservationsPage />} />
             <Route path="relatorios" element={<ReportsPage />} />
             <Route path="configuracoes" element={<SettingsPage />} />
           </Route>
@@ -78,6 +81,7 @@ export function App() {
           <Route path="/c/:slug/m/:code" element={<PublicMenuPage />} />
           <Route path="/c/:slug/pedido/:token" element={<OrderTrackingPage />} />
           <Route path="/calorias" element={<CaloriesPage />} />
+          <Route path="/c/:slug/reservar" element={<PublicReservePage />} />
 
           <Route path="/403" element={<ForbiddenPage />} />
           <Route path="/404" element={<NotFoundPage />} />
