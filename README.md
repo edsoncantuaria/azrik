@@ -25,7 +25,7 @@ QR menu and live orders for small restaurants, cafés and food trucks. Customers
 
 ## What it is
 
-Azrik is a single-process Node.js web app for small food businesses. The owner manages the menu and tables (QR codes), customers order from their phone, and the kitchen/counter panel receives orders live over WebSocket. The UI is in Brazilian Portuguese (PT-BR) with the Azrik tile-wall and kitchen-pass visual identity (wine field `#7D152B`, tile teal `#0B6166`, fair yellow `#FFD659`, ticket paper `#FFF6E3`, Fraunces + Nunito). The orders board opens clean: one primary action, search and chips, station pass rail, paper order tickets with icon+label status stamps, secondary actions in menus, empty columns collapsed and waiting time that turns wine red when late.
+Azrik is a single-process Node.js web app for small food businesses. The owner manages the menu and tables (QR codes), customers order from their phone, and the kitchen/counter panel receives orders live over WebSocket. The UI is in Brazilian Portuguese (PT-BR) with the Azrik tile-wall and kitchen-pass visual identity (wine field `#7D152B`, tile teal `#0B6166`, fair yellow `#FFD659`, ticket paper `#FFF6E3`, Fraunces + Nunito). A public plate-calories page (`/calorias`) estimates kcal/macros from a photo kept on the device plus confirmed foods/portions, using a local food table with a ±20% range and an on-device daily history; a vision provider can be plugged in server-side later (`docs/calorias.md`). The orders board opens clean: one primary action, search and chips, station pass rail, paper order tickets with icon+label status stamps, secondary actions in menus, empty columns collapsed and waiting time that turns wine red when late.
 
 ## What it is not
 

@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+### Foto do prato → calorias (estimativa local)
+
+- **Página `/calorias`:** foto tirada/escolhida no celular (não sai do aparelho), confirmação de alimentos e porções, estimativa de kcal/macros com faixa de ±20% sobre tabela local de preparos comuns e histórico do dia no aparelho.
+- **Integração pronta:** conta no servidor com rate limit e ponto de ligação para provedor de visão com chave só no servidor (`docs/calorias.md`); sem provedor, a API declara `provider: "local"`.
+
 ### Diferenciação visual: Parede de Azulejos & Passagem da Cozinha
 
 - **Tokens e tipografia:** paleta Azrik declarada em `tokens.css` (campo vinho `#7D152B`, teal-azulejo `#0B6166`, amarelo-feira `#FFD659`, papel `#FFF6E3`, tinta `#33101B`), escala tipográfica modular (ratio `1.25`) em `Fraunces Variable` + `Nunito` locais (`@fontsource-variable/fraunces`, `@fontsource/nunito`) e espaçamentos em múltiplos de `8px`.

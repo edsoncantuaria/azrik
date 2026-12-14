@@ -97,6 +97,7 @@ curl -s http://127.0.0.1:3000/api/health
 | Mesas com QR para impressão                                          | `/painel/mesas` e `/painel/mesas/imprimir` |
 | Relatório por período (recebido, a receber, parcelas a vencer) e CSV | `/painel/relatorios`                       |
 | Conta do dono (cadastro, login, recuperação de senha, apagar conta)  | `/criar-conta`, `/entrar`                  |
+| Calorias do prato (foto no aparelho, estimativa local, histórico)    | `/calorias`                                |
 
 ## O que o Azrik valida
 
