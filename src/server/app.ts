@@ -20,6 +20,7 @@ import { registerPaymentRoutes } from "./routes/payments.js";
 import { registerPublicRoutes } from "./routes/public.js";
 import { registerReportRoutes } from "./routes/reports.js";
 import { registerUploadRoutes } from "./routes/uploads.js";
+import { registerNutritionRoutes } from "./routes/nutrition.js";
 import { createWsHub, registerWsRoutes, type WsHub } from "./ws/hub.js";
 import { seedDemo } from "./db/seed.js";
 
@@ -238,6 +239,7 @@ export async function buildApp(config: AppConfig): Promise<FastifyInstance> {
   registerPublicRoutes(app);
   registerReportRoutes(app);
   registerUploadRoutes(app);
+  registerNutritionRoutes(app);
 
   // Static uploads
   fs.mkdirSync(config.uploadDir, { recursive: true });

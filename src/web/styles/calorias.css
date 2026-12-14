@@ -1,0 +1,199 @@
+/* Calorias do prato — mesma parede de azulejos, comanda de papel */
+.cal-page {
+  min-height: 100dvh;
+  background: var(--bg-tile);
+  padding-bottom: 48px;
+}
+
+.cal-hero {
+  background: var(--vinho);
+  color: var(--papel);
+  padding: 28px 0 24px;
+  border-bottom: 6px solid var(--amarelo);
+}
+
+.cal-hero__inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.cal-hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  margin: 6px 0 4px;
+}
+
+.cal-hero__meta {
+  color: #ffe9c9;
+  font-weight: 700;
+  margin: 0;
+  max-width: 52ch;
+}
+
+.menu-hero__calories {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  background: var(--amarelo);
+  color: var(--tinta);
+  font-weight: 900;
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+
+.cal-layout {
+  display: grid;
+  gap: 18px;
+  max-width: 860px;
+  padding-top: 22px;
+}
+
+.cal-photo {
+  margin: 0;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1.5px solid var(--papel-borda);
+  background: var(--papel);
+}
+
+.cal-photo img {
+  display: block;
+  width: 100%;
+  max-height: 380px;
+  object-fit: cover;
+}
+
+.cal-photo--empty {
+  display: grid;
+  place-items: center;
+  min-height: 160px;
+  border-style: dashed;
+  color: var(--tinta-suave);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+
+.cal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cal-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 14px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--papel-borda);
+  background: var(--papel-claro);
+  color: var(--tinta);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cal-chip span {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--tinta-suave);
+}
+
+.cal-chip.is-active {
+  background: var(--teal-azulejo);
+  border-color: var(--teal-fundo);
+  color: var(--papel);
+}
+
+.cal-chip.is-active span {
+  color: #cbe4e5;
+}
+
+.cal-portion {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--bg-tile);
+  border: 1px dashed var(--border-soft);
+}
+
+.cal-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+}
+
+.cal-stepper button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--teal-azulejo);
+  background: var(--papel);
+  color: var(--teal-fundo);
+  font-size: 1.15rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.cal-kcal {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 10vw, 4.8rem);
+  font-weight: 900;
+  line-height: 1;
+  color: var(--vinho);
+  margin: 8px 0 4px;
+}
+
+.cal-kcal span {
+  font-size: 1.4rem;
+  color: var(--tinta-suave);
+}
+
+.cal-macro {
+  display: grid;
+  grid-template-columns: 110px 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.cal-macro__bar {
+  height: 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-tile-alt);
+  overflow: hidden;
+}
+
+.cal-macro__bar > span {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--teal-azulejo);
+  transition: width 360ms var(--ease-out);
+}
+
+.cal-breakdown {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.cal-breakdown li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border-soft);
+  font-size: 0.9rem;
+}

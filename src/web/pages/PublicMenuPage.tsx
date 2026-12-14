@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { BrandMark } from "../components/Brand";
 import { BagPanel } from "../features/menu/BagPanel";
 import { CartSheet } from "../features/menu/CartSheet";
@@ -172,6 +172,9 @@ export function PublicMenuPage() {
                 <span>Pedido para retirada no balcão.</span>
               )}
             </p>
+            <Link className="menu-hero__calories" to="/calorias">
+              Estimar calorias do prato
+            </Link>
           </div>
         </div>
       </header>

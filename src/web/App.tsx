@@ -17,6 +17,7 @@ import { SettingsPage } from "./pages/SettingsPage";
 import { KdsPage } from "./pages/KdsPage";
 import { PublicMenuPage } from "./pages/PublicMenuPage";
 import { OrderTrackingPage } from "./pages/OrderTrackingPage";
+import { CaloriesPage } from "./pages/CaloriesPage";
 import { NotFoundPage, ForbiddenPage, RateLimitPage, ServerErrorPage } from "./pages/ErrorPages";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 
@@ -76,6 +77,7 @@ export function App() {
           <Route path="/c/:slug" element={<PublicMenuPage />} />
           <Route path="/c/:slug/m/:code" element={<PublicMenuPage />} />
           <Route path="/c/:slug/pedido/:token" element={<OrderTrackingPage />} />
+          <Route path="/calorias" element={<CaloriesPage />} />
 
           <Route path="/403" element={<ForbiddenPage />} />
           <Route path="/404" element={<NotFoundPage />} />
