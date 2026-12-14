@@ -37,7 +37,7 @@ Cardápio digital por QR e pedidos ao vivo para lanchonete, padaria, food truck 
 
 O Azrik é um sistema web (um único processo Node.js) para operação pequena de alimentação. O dono cadastra a casa e o cardápio, imprime o QR de cada mesa e acompanha os pedidos em tempo real. O cliente abre o QR, vê o cardápio no celular, monta o pedido e acompanha o status ("Recebido", "Preparando", "Pronto") sem instalar aplicativo.
 
-O painel do balcão e a tela de cozinha (KDS) recebem os pedidos por WebSocket. A cozinha tem modo escuro, urgência por tempo e aviso sonoro opcional. O cardápio suporta categorias, fotos, tags (vegetariano/vegano/sem glúten/sem lactose/picante), opções com acréscimo e item indisponível.
+O painel do balcão e a tela de cozinha (KDS) recebem os pedidos por WebSocket. A cozinha tem modo escuro, urgência por tempo, aviso sonoro opcional, vista do salão com os pedidos prontos para retirar em número grande, avanço por teclado (teclas 1–9 na ordem da passagem, `S` alterna a vista) e tela cheia para TV. O cardápio suporta categorias, fotos, tags (vegetariano/vegano/sem glúten/sem lactose/picante), opções com acréscimo e item indisponível.
 
 O foco é ser direto para quem serve de verdade: lanchonete, padaria, cafeteria, food truck e restaurante pequeno.
 
@@ -92,6 +92,7 @@ curl -s http://127.0.0.1:3000/api/health
 | Acompanhamento do pedido em tempo real                               | `/c/:slug/pedido/:token`                   |
 | Painel de pedidos ao vivo                                            | `/painel/pedidos`                          |
 | Tela de cozinha (KDS), modo escuro, urgência por tempo               | `/cozinha`                                 |
+| KDS: vista do salão (pronto para retirar), teclas 1–9 e tela cheia   | `/cozinha` → Salão                         |
 | Pedido de balcão/retirada                                            | `/painel/pedidos`                          |
 | Receber pagamento (integral, metade, valor livre ou parcelado 2–12x) | `/painel/pedidos` → Receber                |
 | Conta da mesa (em aberto por mesa, receber por pedido)               | `/painel/mesas` → Ver conta                |

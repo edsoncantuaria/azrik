@@ -6,6 +6,8 @@ import { api, ApiError } from "../lib/api";
 import { useAuth } from "../lib/auth";
 import { useReducedMotion, withViewTransition } from "../lib/motion";
 import { useWs } from "../lib/useWs";
+import { formatDailyNumber } from "../lib/format";
+import { kdsShortcutById, nextKdsStatus, orderedKdsTickets } from "../../shared/kds";
 import { IconVolume } from "../ui/Icons";
 import { RailNav } from "../ui/RailNav";
 import { CardSkeletonList } from "../ui/Skeleton";
@@ -46,6 +48,7 @@ export function KdsPage() {
   const [busyId, setBusyId] = useState<number | null>(null);
   const [now, setNow] = useState(Date.now());
   const [soundOn, setSoundOn] = useState(false);
+  const [view, setView] = useState<"cozinha" | "salao">("cozinha");
   const [enteredIds, setEnteredIds] = useState<Set<number>>(new Set());
   const audioCtxRef = useRef<AudioContext | null>(null);
   const seenIds = useRef<Set<number>>(new Set());
@@ -105,6 +108,25 @@ export function KdsPage() {
     [orders],
   );
 
+  const shortcutById = useMemo(() => kdsShortcutById(active), [active]);
+  const ready = useMemo(
+    () =>
+      active
+        .filter((o) => o.status === "pronto")
+        .slice()
+        .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()),
+    [active],
+  );
+
+  async function toggleFullscreen() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      show("Tela cheia indisponível neste navegador.", "error");
+    }
+  }
+
   async function move(order: Order, status: OrderStatus) {
     setBusyId(order.id);
     try {
@@ -122,6 +144,35 @@ export function KdsPage() {
     }
   }
 
+  // Mãos ocupadas: teclas 1–9 avançam as comandas na ordem da passagem,
+  // S alterna entre cozinha e salão. Ignora digitação em campos.
+  useEffect(() => {
+    function onKey(e: KeyboardEvent) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      if (e.key.toLowerCase() === "s") {
+        setView((v) => (v === "cozinha" ? "salao" : "cozinha"));
+        return;
+      }
+      if (view !== "cozinha" || !/^[1-9]$/.test(e.key)) return;
+      const order = orderedKdsTickets(active)[Number(e.key) - 1];
+      if (!order || busyId === order.id) return;
+      const next = nextKdsStatus(order.status);
+      if (next) void move(order, next);
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  });
+
   const attentionMin = establishment?.kdsAttentionMin ?? 10;
   const lateMin = establishment?.kdsLateMin ?? 20;
 
@@ -133,7 +184,7 @@ export function KdsPage() {
         <header className="kds-topbar">
           <div>
             <h1 className="font-display text-[17px] font-semibold text-[var(--night-ink)] m-0">
-              Cozinha
+              {view === "cozinha" ? "Cozinha" : "Salão"}
             </h1>
             <p className="text-xs font-bold text-[var(--night-muted)] mt-1 tabular-nums">
               {establishment?.name ?? "Azrik"} ·{" "}
@@ -145,6 +196,28 @@ export function KdsPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
+            <div className="kds-view-toggle" role="group" aria-label="Vista da passagem">
+              <button
+                type="button"
+                aria-pressed={view === "cozinha"}
+                onClick={() => setView("cozinha")}
+              >
+                Cozinha
+              </button>
+              <button
+                type="button"
+                aria-pressed={view === "salao"}
+                onClick={() => setView("salao")}
+              >
+                Salão
+              </button>
+            </div>
+            <span className="kds-keys-hint" aria-hidden="true">
+              Teclas 1–9 avançam · S alterna a vista
+            </span>
+            <button type="button" className="kds-sound-btn" onClick={() => void toggleFullscreen()}>
+              Tela cheia
+            </button>
             <button
               type="button"
               className="kds-sound-btn"
@@ -188,6 +261,46 @@ export function KdsPage() {
 
         {loading ? (
           <CardSkeletonList count={3} />
+        ) : view === "salao" ? (
+          <section aria-live="polite" aria-labelledby="kds-salao-title">
+            <div className="kds-col-head">
+              <h2 id="kds-salao-title" className="text-lg m-0">
+                Pronto para retirar
+              </h2>
+              <span className="px-2.5 py-0.5 rounded-full bg-[var(--amarelo)] text-[var(--tinta)] text-sm font-extrabold tabular-nums">
+                {ready.length}
+              </span>
+            </div>
+            {ready.length === 0 ? (
+              <div className="p-8 rounded-2xl bg-[var(--night-surface)]/70 border border-dashed border-[var(--night-border)] text-center text-[var(--night-muted)] font-bold">
+                Nenhum pedido pronto agora.
+              </div>
+            ) : (
+              <div className="kds-salao-grid">
+                {ready.map((order) => (
+                  <article key={order.id} className="kds-salao-card">
+                    <p className="kds-salao-number tabular-nums">
+                      {formatDailyNumber(order.dailyNumber)}
+                    </p>
+                    <p className="kds-salao-who">
+                      {order.tableName || order.customerName || "Balcão"}
+                    </p>
+                    <p className="text-sm font-bold text-[var(--tinta-suave)]">
+                      {order.items.reduce((s, i) => s + i.quantity, 0)} itens · pronto para retirar
+                    </p>
+                    <button
+                      type="button"
+                      className="btn btn--teal btn--lg btn--full"
+                      disabled={busyId === order.id}
+                      onClick={() => void move(order, "entregue")}
+                    >
+                      Entregue
+                    </button>
+                  </article>
+                ))}
+              </div>
+            )}
+          </section>
         ) : (
           <div className="kds-columns" aria-live="polite">
             {ORDER_COLUMNS.map((col) => {
@@ -241,6 +354,7 @@ export function KdsPage() {
                             attentionMin={attentionMin}
                             lateMin={lateMin}
                             isNew={enteredIds.has(order.id)}
+                            shortcutKey={shortcutById.get(order.id)}
                             busy={busyId === order.id}
                             onMove={(o, s) => void move(o, s)}
                           />

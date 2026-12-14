@@ -7,6 +7,11 @@
 - **QR da casa:** cardápio geral (`/c/:slug`) aceita pedido de retirada no balcão com nome obrigatório na comanda, além do QR de mesa com código secreto; QR da casa aparece em Mesas e na folha de impressão.
 - **Resumo no WhatsApp:** acompanhamento do pedido oferece envio do resumo (número, itens e total) para o WhatsApp cadastrado da casa, via link `wa.me`.
 
+### KDS ao vivo: salão, teclado e tela cheia
+
+- **Vista do salão:** pedidos prontos em número grande para a tela de retirada, com baixa de entregue no mesmo toque; a cozinha segue nas três colunas da passagem.
+- **Teclado:** teclas 1–9 avançam as comandas na ordem da passagem (número visível em cada comanda), `S` alterna cozinha/salão e há botão de tela cheia para TV.
+
 ### Diferenciação visual: Parede de Azulejos & Passagem da Cozinha
 
 - **Tokens e tipografia:** paleta Azrik declarada em `tokens.css` (campo vinho `#7D152B`, teal-azulejo `#0B6166`, amarelo-feira `#FFD659`, papel `#FFF6E3`, tinta `#33101B`), escala tipográfica modular (ratio `1.25`) em `Fraunces Variable` + `Nunito` locais (`@fontsource-variable/fraunces`, `@fontsource/nunito`) e espaçamentos em múltiplos de `8px`.

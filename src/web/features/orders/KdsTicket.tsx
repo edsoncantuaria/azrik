@@ -9,6 +9,7 @@ interface KdsTicketProps {
   attentionMin: number;
   lateMin: number;
   isNew: boolean;
+  shortcutKey?: number;
   busy: boolean;
   onMove: (order: Order, next: OrderStatus) => void;
 }
@@ -19,6 +20,7 @@ export function KdsTicket({
   attentionMin,
   lateMin,
   isNew,
+  shortcutKey,
   busy,
   onMove,
 }: KdsTicketProps) {
@@ -55,6 +57,11 @@ export function KdsTicket({
           <p
             className={`text-xs font-extrabold kds-ticket__meta tabular-nums ${isNew ? "is-popping" : ""}`}
           >
+            {shortcutKey !== undefined && (
+              <kbd className="kds-kbd" aria-label={`Tecla ${shortcutKey} avança este pedido`}>
+                {shortcutKey}
+              </kbd>
+            )}{" "}
             {formatDailyNumber(order.dailyNumber)}
             {order.customerName && order.tableName ? ` · ${order.customerName}` : ""}
           </p>
